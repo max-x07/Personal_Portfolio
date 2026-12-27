@@ -14,6 +14,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -23,12 +24,12 @@
           },
           colors: {
             aero: {
-              bg: '#050914',
-              surface: '#0b132b',
-              panel: '#111c3a',
-              border: '#1e293b',
-              cyan: '#38bdf8',
-              amber: '#f59e0b',
+              bg: '#f8fafc',
+              surface: '#ffffff',
+              panel: '#f1f5f9',
+              border: '#e2e8f0',
+              cyan: '#0f172a',
+              amber: '#b45309',
             }
           }
         }
@@ -37,86 +38,80 @@
   </script>
 
   <style>
-    /* Aerospace & Defense Telemetry Styling */
+    /* Executive Engineering & Architectural Light + Dark Theme */
     body {
-      background-color: #081226;
-      color: #f8fafc;
+      background-color: #f8fafc;
+      color: #0f172a;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Solid Dark Blue Background */
+    html.dark body {
+      background-color: #0b0f17;
+      color: #f1f5f9;
+    }
+
+    /* Clean Architectural Surface */
     .aero-grid-bg {
-      background-color: #081226;
+      background-color: #f8fafc;
     }
 
-    /* Defense Telemetry Corner Brackets */
+    /* Crisp Engineering Cards with Hairline Borders & Subtle Elevation */
     .hud-card {
       position: relative;
-      background-color: #0d1b36;
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    html.dark .hud-card {
+      background-color: #131924;
+      border-color: #1e293b;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
     }
 
     .hud-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-3px);
+      background-color: #ffffff;
+      border-color: #94a3b8;
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.1);
     }
 
-    .hud-card::before,
-    .hud-card::after {
+    html.dark .hud-card:hover {
+      background-color: #17202e;
+      border-color: #475569;
+      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Subtle Top Accent Bar on Hover */
+    .hud-card::before {
       content: '';
       position: absolute;
-      width: 10px;
-      height: 10px;
+      top: 0;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      background-color: transparent;
+      border-radius: 2px;
       pointer-events: none;
-      transition: border-color 0.28s ease, width 0.28s ease, height 0.28s ease;
+      transition: background-color 0.25s ease;
     }
 
-    .hud-card::before {
-      top: -1px;
-      left: -1px;
-      border-top: 2px solid rgba(56, 189, 248, 0.45);
-      border-left: 2px solid rgba(56, 189, 248, 0.45);
+    .hud-card:hover::before {
+      background-color: #b45309;
     }
 
-    .hud-card::after {
-      bottom: -1px;
-      right: -1px;
-      border-bottom: 2px solid rgba(56, 189, 248, 0.45);
-      border-right: 2px solid rgba(56, 189, 248, 0.45);
-    }
-
-    .hud-card:hover::before,
-    .hud-card:hover::after {
-      border-color: #38bdf8;
-      width: 16px;
-      height: 16px;
-    }
-
-    /* Orbital Telemetry Animation */
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes spinReverse {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-    .orbit-cw {
-      transform-origin: center;
-      animation: spinSlow 42s linear infinite;
-    }
-    .orbit-ccw {
-      transform-origin: center;
-      animation: spinReverse 28s linear infinite;
+    html.dark .hud-card:hover::before {
+      background-color: #f59e0b;
     }
 
     /* Scroll-Triggered Reveal Transitions */
     .reveal-section {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal-section.is-visible {
       opacity: 1;
@@ -128,19 +123,29 @@
       width: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #050914;
+      background: #f1f5f9;
+    }
+    html.dark ::-webkit-scrollbar-track {
+      background: #0b0f17;
     }
     ::-webkit-scrollbar-thumb {
-      background: #1e293b;
+      background: #cbd5e1;
       border-radius: 4px;
     }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
     ::-webkit-scrollbar-thumb:hover {
-      background: #38bdf8;
+      background: #64748b;
     }
 
     /* Active Nav Indicator */
     .nav-link.active {
-      color: #38bdf8;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    html.dark .nav-link.active {
+      color: #f8fafc;
     }
     .nav-link.active::after {
       content: '';
@@ -149,99 +154,127 @@
       left: 0;
       width: 100%;
       height: 2px;
-      background-color: #38bdf8;
+      background-color: #b45309;
       border-radius: 2px;
+    }
+    html.dark .nav-link.active::after {
+      background-color: #f59e0b;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+<body class="antialiased selection:bg-amber-500/20 selection:text-slate-900 dark:selection:text-white">
 
   <!-- =====================================================================
        STICKY NAVIGATION BAR
        ===================================================================== -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#081226]/95 border-b border-sky-500/15">
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/95 dark:bg-[#0b0f17]/95 border-b border-slate-200 dark:border-slate-800 transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <!-- Brand / Callsign -->
         <a href="#overview" class="flex items-center gap-3 group">
-          <div class="w-9 h-9 rounded-lg bg-sky-500/10 border border-sky-400/40 flex items-center justify-center group-hover:border-sky-400 transition-colors">
-            <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <div class="w-9 h-9 rounded-lg bg-slate-900 dark:bg-amber-500/15 border border-slate-800 dark:border-amber-500/40 flex items-center justify-center group-hover:bg-amber-700 group-hover:border-amber-700 transition-colors">
+            <svg class="w-5 h-5 text-white dark:text-amber-400 group-hover:text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z" />
             </svg>
           </div>
           <div>
-            <span class="font-display font-bold text-base sm:text-lg tracking-wide text-slate-50 block leading-none">
+            <span class="font-display font-bold text-base sm:text-lg tracking-wide text-slate-900 dark:text-white block leading-none">
               MAXIMILIANNE MANUEL
             </span>
-            <span class="font-mono text-[10px] tracking-widest text-sky-400/90 uppercase">
+            <span class="font-mono text-[10px] tracking-widest text-amber-700 dark:text-amber-400 font-semibold uppercase">
               AERO / ASTRO ENGINEERING
             </span>
           </div>
         </a>
 
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300" aria-label="Primary Navigation">
-          <a href="#overview" class="nav-link relative py-1 hover:text-sky-400 transition-colors">Overview</a>
-          <a href="#featured" class="nav-link relative py-1 hover:text-sky-400 transition-colors">Key Projects</a>
-          <a href="#education" class="nav-link relative py-1 hover:text-sky-400 transition-colors">Education</a>
-          <a href="#capabilities" class="nav-link relative py-1 hover:text-sky-400 transition-colors">Certifications</a>
-          <a href="Manuel Resume_2.pdf" target="_blank" rel="noopener noreferrer" class="relative py-1 hover:text-sky-400 transition-colors">Resume</a>
-          <a href="#contact" class="nav-link relative py-1 hover:text-sky-400 transition-colors">Contact</a>
-        </nav>
+        <!-- Desktop Navigation Links + Theme Toggle -->
+        <div class="hidden md:flex items-center gap-6">
+          <nav class="flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Primary Navigation">
+            <a href="#overview" class="nav-link relative py-1 hover:text-slate-900 dark:hover:text-white transition-colors">Overview</a>
+            <a href="#featured" class="nav-link relative py-1 hover:text-slate-900 dark:hover:text-white transition-colors">Key Projects</a>
+            <a href="#education" class="nav-link relative py-1 hover:text-slate-900 dark:hover:text-white transition-colors">Education</a>
+            <a href="#capabilities" class="nav-link relative py-1 hover:text-slate-900 dark:hover:text-white transition-colors">Certifications</a>
+            <a href="Manuel Resume_2.pdf" target="_blank" rel="noopener noreferrer" class="relative py-1 hover:text-slate-900 dark:hover:text-white transition-colors">Resume</a>
+            <a href="#contact" class="nav-link relative py-1 hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
+          </nav>
 
-        <!-- Mobile Menu Button -->
-        <button id="mobileMenuBtn" type="button" aria-label="Toggle Navigation" class="md:hidden p-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 hover:border-sky-400">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+          <!-- Theme Toggle Button (Corner) -->
+          <button id="themeToggleBtn" type="button" aria-label="Toggle Dark Mode" title="Switch Light / Dark Mode" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 hover:border-slate-400 dark:hover:border-slate-500 transition-colors flex items-center gap-1.5 font-mono text-xs">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Controls (Theme Toggle + Menu Button) -->
+        <div class="flex md:hidden items-center gap-2">
+          <button id="mobileThemeToggleBtn" type="button" aria-label="Toggle Dark Mode" class="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400">
+            <svg id="mobileSunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <svg id="mobileMoonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle Navigation" class="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-slate-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- Mobile Dropdown Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden bg-[#0b132b] border-b border-sky-500/20 px-4 pt-3 pb-5 space-y-2">
-      <a href="#overview" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Overview</a>
-      <a href="#featured" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Key Projects</a>
-      <a href="#education" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Education</a>
-      <a href="#capabilities" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Certifications</a>
-      <a href="Manuel Resume_2.pdf" target="_blank" rel="noopener noreferrer" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Resume</a>
-      <a href="#contact" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Contact</a>
+    <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-[#131924] border-b border-slate-200 dark:border-slate-800 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#overview" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Overview</a>
+      <a href="#featured" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Key Projects</a>
+      <a href="#education" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Education</a>
+      <a href="#capabilities" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Certifications</a>
+      <a href="Manuel Resume_2.pdf" target="_blank" rel="noopener noreferrer" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Resume</a>
+      <a href="#contact" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
     </div>
   </header>
 
   <!-- =====================================================================
        SECTION 1: HERO MISSION OVERVIEW & TELEMETRY
        ===================================================================== -->
-  <section id="overview" class="relative aero-grid-bg border-b border-sky-500/15 overflow-hidden">
+  <section id="overview" class="relative bg-white dark:bg-[#0f141f] border-b border-slate-200 dark:border-slate-800 overflow-hidden transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24 relative z-10">
       <div class="max-w-3xl space-y-6">
         <div class="space-y-3">
-          <p class="font-mono text-xs sm:text-sm tracking-widest text-slate-400 uppercase">
+          <p class="font-mono text-xs sm:text-sm tracking-widest text-amber-700 dark:text-amber-400 font-semibold uppercase">
             Purdue University &bull; B.S. Aeronautical &amp; Astronautical Engineering
           </p>
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-50 leading-[1.08]">
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
             Maximilianne Manuel
           </h1>
-          <h2 class="text-lg sm:text-xl font-medium text-sky-300/95 leading-snug">
+          <h2 class="text-lg sm:text-xl font-medium text-slate-600 dark:text-slate-300 leading-snug">
             Systems Integration, Physical Fabrication &amp; Technical Operations
           </h2>
         </div>
 
-        <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed max-w-2xl">
+        <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
           Driven by the tangible progression of engineering—taking raw materials, machined parts, and technical drawings and building them into working systems. Experienced across aerodynamic propulsion research, full-scale life-safety MEP builds, robotics manufacturing, and disciplined revision-log documentation.
         </p>
 
         <!-- Primary CTA Buttons -->
         <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a href="#projects" class="px-6 py-3.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm tracking-wide transition-all flex items-center gap-2">
+          <a href="#projects" class="px-6 py-3.5 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-semibold text-sm tracking-wide transition-all flex items-center gap-2 shadow-sm">
             <span>View Projects</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
           </a>
-          <a href="Manuel Resume_2.pdf" target="_blank" rel="noopener noreferrer" download="Manuel Resume_2.pdf" class="px-6 py-3.5 rounded-lg bg-[#0b132b] hover:bg-[#111c3a] text-slate-100 border border-slate-700 hover:border-sky-400/60 text-sm font-medium transition-all flex items-center gap-2">
+          <a href="Manuel Resume_2.pdf" target="_blank" rel="noopener noreferrer" download="Manuel Resume_2.pdf" class="px-6 py-3.5 rounded-lg bg-white hover:bg-slate-50 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 hover:border-slate-400 text-sm font-semibold transition-all flex items-center gap-2">
             <span>Download Resume</span>
-            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-amber-700 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
           </a>
@@ -250,25 +283,25 @@
 
       <!-- Key Metrics Strip -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
-        <div class="bg-[#0b132b]/80 border border-slate-800 rounded-xl p-4 sm:p-5">
-          <span class="font-mono text-xs text-sky-400 uppercase block">Academics</span>
-          <span class="font-display text-2xl sm:text-3xl font-bold text-slate-50 mt-1 block">Purdue University</span>
-          <span class="text-xs text-slate-400 mt-0.5 block">3.38 GPA &bull; Honors College</span>
+        <div class="bg-slate-50 dark:bg-[#151c29] border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5">
+          <span class="font-mono text-xs text-amber-700 dark:text-amber-400 font-semibold uppercase block">Academics</span>
+          <span class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1 block">Purdue University</span>
+          <span class="text-xs text-slate-600 dark:text-slate-400 mt-0.5 block">3.38 GPA &bull; Honors College</span>
         </div>
-        <div class="bg-[#0b132b]/80 border border-slate-800 rounded-xl p-4 sm:p-5">
-          <span class="font-mono text-xs text-sky-400 uppercase block">Relevant Experience</span>
-          <span class="font-display text-2xl sm:text-3xl font-bold text-slate-50 mt-1 block">2 Years</span>
-          <span class="text-xs text-slate-400 mt-0.5 block">Hands-On Engineering &amp; Ops</span>
+        <div class="bg-slate-50 dark:bg-[#151c29] border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5">
+          <span class="font-mono text-xs text-amber-700 dark:text-amber-400 font-semibold uppercase block">Relevant Experience</span>
+          <span class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1 block">2 Years</span>
+          <span class="text-xs text-slate-600 dark:text-slate-400 mt-0.5 block">Hands-On Engineering &amp; Ops</span>
         </div>
-        <div class="bg-[#0b132b]/80 border border-slate-800 rounded-xl p-4 sm:p-5">
-          <span class="font-mono text-xs text-sky-400 uppercase block">Systems &amp; Builds</span>
-          <span class="font-display text-2xl sm:text-3xl font-bold text-slate-50 mt-1 block">12+ Projects</span>
-          <span class="text-xs text-slate-400 mt-0.5 block">Aero, MEP, Robotics &amp; Ops</span>
+        <div class="bg-slate-50 dark:bg-[#151c29] border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5">
+          <span class="font-mono text-xs text-amber-700 dark:text-amber-400 font-semibold uppercase block">Systems &amp; Builds</span>
+          <span class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1 block">12+ Projects</span>
+          <span class="text-xs text-slate-600 dark:text-slate-400 mt-0.5 block">Aero, MEP, Robotics &amp; Ops</span>
         </div>
-        <div class="bg-[#0b132b]/80 border border-slate-800 rounded-xl p-4 sm:p-5">
-          <span class="font-mono text-xs text-sky-400 uppercase block">Certifications</span>
-          <span class="font-display text-2xl sm:text-3xl font-bold text-slate-50 mt-1 block">2+</span>
-          <span class="text-xs text-slate-400 mt-0.5 block">Technical &amp; Engineering Credentials</span>
+        <div class="bg-slate-50 dark:bg-[#151c29] border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5">
+          <span class="font-mono text-xs text-amber-700 dark:text-amber-400 font-semibold uppercase block">Certifications</span>
+          <span class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1 block">2+</span>
+          <span class="text-xs text-slate-600 dark:text-slate-400 mt-0.5 block">Technical &amp; Engineering Credentials</span>
         </div>
       </div>
     </div>
@@ -277,18 +310,18 @@
   <!-- =====================================================================
        SECTION 2: FLAGSHIP SYSTEMS SPOTLIGHT
        ===================================================================== -->
-  <section id="featured" class="py-16 lg:py-24 border-b border-sky-500/15 reveal-section">
+  <section id="featured" class="py-16 lg:py-24 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b0f17] reveal-section transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
         <div>
-          <span class="font-mono text-xs tracking-widest text-sky-400 uppercase block mb-2">
+          <span class="font-mono text-xs tracking-widest text-amber-700 dark:text-amber-400 font-semibold uppercase block mb-2">
             01 // MISSION-CRITICAL HIGHLIGHTS
           </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-50">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
             Flagship Engineering Systems
           </h2>
         </div>
-        <p class="text-slate-400 text-sm max-w-md">
+        <p class="text-slate-600 dark:text-slate-400 text-sm max-w-md">
           Core experimental research, life-safety infrastructure, and award-winning physical builds demonstrating end-to-end engineering accountability.
         </p>
       </div>
@@ -298,24 +331,24 @@
         <article class="hud-card rounded-xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-2.5 py-1 rounded bg-sky-500/15 border border-sky-400/30 font-mono text-[11px] text-sky-300">
+              <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-800 dark:text-slate-200 font-semibold">
                 FLIGHT SYSTEMS
               </span>
-              <span class="font-mono text-xs text-slate-400">Aug 2026 &ndash; Present</span>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Aug 2026 &ndash; Present</span>
             </div>
-            <h3 class="font-display text-xl font-bold text-slate-50 mb-2">
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">
               High-Speed Remote-Controlled Aircraft &mdash; Purdue Aerial Robotics
             </h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-5">
               Collaborated on structural design, material selection, and revision-log documentation for the main landing gear of a high-speed remote-controlled competition aircraft.
             </p>
           </div>
-          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-300">
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">Onshape</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">Ansys</span>
+          <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-700 dark:text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Onshape</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Ansys</span>
             </div>
-            <button type="button" onclick="openDossier('purdue-aerial')" class="text-sky-400 hover:text-sky-300 font-mono text-xs font-semibold flex items-center gap-1">
+            <button type="button" onclick="openDossier('purdue-aerial')" class="text-amber-700 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300 font-mono text-xs font-semibold flex items-center gap-1">
               <span>Inspect</span>
               <span>&rarr;</span>
             </button>
@@ -326,24 +359,24 @@
         <article class="hud-card rounded-xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-2.5 py-1 rounded bg-amber-500/15 border border-amber-400/40 font-mono text-[11px] text-amber-300 font-semibold">
+              <span class="px-2.5 py-1 rounded bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 font-mono text-[11px] text-amber-800 dark:text-amber-400 font-semibold">
                 1ST PLACE WINNER
               </span>
-              <span class="font-mono text-xs text-slate-400">2023 &ndash; 2024</span>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">2023 &ndash; 2024</span>
             </div>
-            <h3 class="font-display text-xl font-bold text-slate-50 mb-2">
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">
               Closed-Loop Water Intake, Reclamation &amp; Energy Scale System
             </h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-5">
               Completed the full engineering design cycle for the HSPA Design &amp; Build Competition: machined multi-stage water treatment, greywater recycling, and energy recovery chambers controlled via Arduino.
             </p>
           </div>
-          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-300">
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">Machining</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">Fluid Routing</span>
+          <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-700 dark:text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Machining</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Fluid Routing</span>
             </div>
-            <button type="button" onclick="openDossier('hspa-water')" class="text-sky-400 hover:text-sky-300 font-mono text-xs font-semibold flex items-center gap-1">
+            <button type="button" onclick="openDossier('hspa-water')" class="text-amber-700 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300 font-mono text-xs font-semibold flex items-center gap-1">
               <span>Inspect</span>
               <span>&rarr;</span>
             </button>
@@ -354,24 +387,24 @@
         <article class="hud-card rounded-xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-2.5 py-1 rounded bg-sky-500/15 border border-sky-400/30 font-mono text-[11px] text-sky-300">
+              <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-800 dark:text-slate-200 font-semibold">
                 CAD &amp; PLM ASSEMBLY
               </span>
-              <span class="font-mono text-xs text-slate-400">2025 &ndash; 2026</span>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">2025 &ndash; 2026</span>
             </div>
-            <h3 class="font-display text-xl font-bold text-slate-50 mb-2">
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">
               Little Blazer Engine &mdash; Multi-Component PLM &amp; NX Assembly
             </h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-5">
               Engineered and integrated a complete multi-part internal combustion engine assembly in Siemens NX, applying Product Lifecycle Management (PLM) workflows for revision control and mechanical constraint verification.
             </p>
           </div>
-          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-300">
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">Siemens NX</span>
-              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">PLM</span>
+          <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-700 dark:text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Siemens NX</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">PLM</span>
             </div>
-            <button type="button" onclick="openDossier('little-blazer')" class="text-sky-400 hover:text-sky-300 font-mono text-xs font-semibold flex items-center gap-1">
+            <button type="button" onclick="openDossier('little-blazer')" class="text-amber-700 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300 font-mono text-xs font-semibold flex items-center gap-1">
               <span>Inspect</span>
               <span>&rarr;</span>
             </button>
@@ -381,7 +414,7 @@
 
       <!-- See All Projects Button -->
       <div class="mt-10 flex justify-center">
-        <a href="#projects" class="px-6 py-3.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm tracking-wide transition-all inline-flex items-center gap-2">
+        <a href="#projects" class="px-6 py-3.5 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-semibold text-sm tracking-wide transition-all inline-flex items-center gap-2 shadow-sm">
           <span>See All Projects</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -394,43 +427,43 @@
   <!-- =====================================================================
        SECTION 3: INTERACTIVE EXPERIENCE & PROJECT MATRIX
        ===================================================================== -->
-  <section id="projects" class="py-16 lg:py-24 border-b border-sky-500/15 aero-grid-bg reveal-section">
+  <section id="projects" class="py-16 lg:py-24 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f141f] reveal-section transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div>
-          <span class="font-mono text-xs tracking-widest text-sky-400 uppercase block mb-2">
+          <span class="font-mono text-xs tracking-widest text-amber-700 dark:text-amber-400 font-semibold uppercase block mb-2">
             02 // COMPLETE ENGINEERING ARCHIVE
           </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-50">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
             Interactive Project &amp; Operations Matrix
           </h2>
-          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
             Filter by engineering domain or click any system card to inspect full technical deliverables, fabrication workflows, and transferable field impact.
           </p>
         </div>
 
         <!-- Telemetry Filter Counter -->
-        <div class="font-mono text-xs bg-[#0b132b] border border-sky-500/25 px-4 py-2.5 rounded-lg text-slate-300 self-start lg:self-end">
-          ACTIVE SYSTEMS: <span id="visibleCount" class="text-sky-400 font-bold">13</span> / 13
+        <div class="font-mono text-xs bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 px-4 py-2.5 rounded-lg text-slate-700 dark:text-slate-300 self-start lg:self-end">
+          ACTIVE SYSTEMS: <span id="visibleCount" class="text-slate-900 dark:text-white font-bold">13</span> / 13
         </div>
       </div>
 
       <!-- Domain Filter Bar -->
       <div id="filterBar" class="flex flex-wrap gap-2.5 mb-8" role="tablist" aria-label="Filter Projects by Domain">
-        <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-lg font-mono text-xs font-semibold uppercase tracking-wider bg-sky-500 text-slate-950 transition-all">
+        <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-lg font-mono text-xs font-semibold uppercase tracking-wider bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 transition-all">
           All Systems (13)
         </button>
-        <button type="button" data-filter="aerospace" class="filter-btn px-4 py-2.5 rounded-lg font-mono text-xs font-medium uppercase tracking-wider bg-[#0b132b] text-slate-300 border border-slate-700 hover:border-sky-400/60 transition-all">
+        <button type="button" data-filter="aerospace" class="filter-btn px-4 py-2.5 rounded-lg font-mono text-xs font-medium uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-slate-400 transition-all">
           Aerospace &amp; Propulsion
         </button>
-        <button type="button" data-filter="infrastructure" class="filter-btn px-4 py-2.5 rounded-lg font-mono text-xs font-medium uppercase tracking-wider bg-[#0b132b] text-slate-300 border border-slate-700 hover:border-sky-400/60 transition-all">
+        <button type="button" data-filter="infrastructure" class="filter-btn px-4 py-2.5 rounded-lg font-mono text-xs font-medium uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-slate-400 transition-all">
           Life-Safety &amp; Infrastructure
         </button>
-        <button type="button" data-filter="robotics" class="filter-btn px-4 py-2.5 rounded-lg font-mono text-xs font-medium uppercase tracking-wider bg-[#0b132b] text-slate-300 border border-slate-700 hover:border-sky-400/60 transition-all">
+        <button type="button" data-filter="robotics" class="filter-btn px-4 py-2.5 rounded-lg font-mono text-xs font-medium uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-slate-400 transition-all">
           Robotics &amp; Embedded
         </button>
-        <button type="button" data-filter="operations" class="filter-btn px-4 py-2.5 rounded-lg font-mono text-xs font-medium uppercase tracking-wider bg-[#0b132b] text-slate-300 border border-slate-700 hover:border-sky-400/60 transition-all">
+        <button type="button" data-filter="operations" class="filter-btn px-4 py-2.5 rounded-lg font-mono text-xs font-medium uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-slate-400 transition-all">
           Leadership &amp; Operations
         </button>
       </div>
@@ -445,16 +478,16 @@
   <!-- =====================================================================
        SECTION 4: TECHNICAL CAPABILITIES & TOOLCHAIN MATRIX
        ===================================================================== -->
-  <section id="capabilities" class="py-16 lg:py-24 border-b border-sky-500/15 reveal-section">
+  <section id="capabilities" class="py-16 lg:py-24 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b0f17] reveal-section transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-10">
-        <span class="font-mono text-xs tracking-widest text-sky-400 uppercase block mb-2">
+        <span class="font-mono text-xs tracking-widest text-amber-700 dark:text-amber-400 font-semibold uppercase block mb-2">
           03 // TECHNICAL SPECIFICATIONS
         </span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-50">
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
           Engineering Capabilities &amp; Toolchain
         </h2>
-        <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
           Multi-disciplinary toolkit spanning 3D CAD/FEA simulation, shop machining and carpentry, real-time embedded control, and structured project documentation.
         </p>
       </div>
@@ -463,93 +496,93 @@
         <!-- Quadrant 1: CAD, Simulation & Design -->
         <div class="hud-card rounded-xl p-6">
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+            <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-200">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
               </svg>
             </div>
             <div>
-              <span class="font-mono text-[10px] text-sky-400 uppercase tracking-wider">SUBSYSTEM 01</span>
-              <h3 class="font-display text-lg font-bold text-slate-50">CAD, Simulation &amp; Technical Design</h3>
+              <span class="font-mono text-[10px] text-amber-700 dark:text-amber-400 font-semibold uppercase tracking-wider">SUBSYSTEM 01</span>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">CAD, Simulation &amp; Technical Design</h3>
             </div>
           </div>
           <div class="flex flex-wrap gap-2 mt-4">
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">SolidWorks</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Siemens NX</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">AutoCAD</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Onshape</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Ansys Simulation</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Technical Sketching</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Blueprint &amp; Drawing Review</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">SolidWorks</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">Siemens NX</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">AutoCAD</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">Onshape</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">Ansys Simulation</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">Technical Sketching</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">Blueprint &amp; Drawing Review</span>
           </div>
         </div>
 
         <!-- Quadrant 2: Fabrication & Physical Hardware -->
         <div class="hud-card rounded-xl p-6">
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+            <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-200">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085" />
               </svg>
             </div>
             <div>
-              <span class="font-mono text-[10px] text-sky-400 uppercase tracking-wider">SUBSYSTEM 02</span>
-              <h3 class="font-display text-lg font-bold text-slate-50">Fabrication, Shop &amp; Physical Hardware</h3>
+              <span class="font-mono text-[10px] text-amber-700 dark:text-amber-400 font-semibold uppercase tracking-wider">SUBSYSTEM 02</span>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Fabrication, Shop &amp; Physical Hardware</h3>
             </div>
           </div>
           <div class="flex flex-wrap gap-2 mt-4">
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">CNC Machining</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Carpentry &amp; Woodworking</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">3D Printing &amp; Calibration</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Rapid Prototyping</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Circuit Design &amp; Soldering</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Shop Safety &amp; QC Enforcement</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">CNC Machining</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">Carpentry &amp; Woodworking</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">3D Printing &amp; Calibration</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">Rapid Prototyping</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">Circuit Design &amp; Soldering</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">Shop Safety &amp; QC Enforcement</span>
           </div>
         </div>
 
         <!-- Quadrant 3: Programming & Embedded Systems -->
         <div class="hud-card rounded-xl p-6">
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+            <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-200">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z" />
               </svg>
             </div>
             <div>
-              <span class="font-mono text-[10px] text-sky-400 uppercase tracking-wider">SUBSYSTEM 03</span>
-              <h3 class="font-display text-lg font-bold text-slate-50">Programming, Analysis &amp; Embedded Control</h3>
+              <span class="font-mono text-[10px] text-amber-700 dark:text-amber-400 font-semibold uppercase tracking-wider">SUBSYSTEM 03</span>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Programming, Analysis &amp; Embedded Control</h3>
             </div>
           </div>
           <div class="flex flex-wrap gap-2 mt-4">
-            <span class="px-3 py-1.5 rounded-md bg-amber-500/10 border border-amber-400/40 text-amber-300 font-mono text-xs">MATLAB (Certified)</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Python</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">C / C++</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Arduino &amp; Raspberry Pi</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">PWM / GPIO / Interrupts</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">HTML / CSS / JS</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">GitHub</span>
+            <span class="px-3 py-1.5 rounded-md bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/30 text-amber-900 dark:text-amber-300 font-semibold font-mono text-xs">MATLAB (Certified)</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">Python</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">C / C++</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">Arduino &amp; Raspberry Pi</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">PWM / GPIO / Interrupts</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">HTML / CSS / JS</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">GitHub</span>
           </div>
         </div>
 
         <!-- Quadrant 4: Project Operations & Management -->
         <div class="hud-card rounded-xl p-6">
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+            <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-200">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
               </svg>
             </div>
             <div>
-              <span class="font-mono text-[10px] text-sky-400 uppercase tracking-wider">SUBSYSTEM 04</span>
-              <h3 class="font-display text-lg font-bold text-slate-50">Project Operations &amp; Documentation</h3>
+              <span class="font-mono text-[10px] text-amber-700 dark:text-amber-400 font-semibold uppercase tracking-wider">SUBSYSTEM 04</span>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Project Operations &amp; Documentation</h3>
             </div>
           </div>
           <div class="flex flex-wrap gap-2 mt-4">
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Engineering Notebooks &amp; Revision Logs</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Progress Reporting</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Gantt Chart Scheduling</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">External Stakeholder Liaison</span>
-            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Microsoft Office Suite</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">Engineering Notebooks &amp; Revision Logs</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">Progress Reporting</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">Gantt Chart Scheduling</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">External Stakeholder Liaison</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs">Microsoft Office Suite</span>
           </div>
         </div>
       </div>
@@ -559,49 +592,49 @@
   <!-- =====================================================================
        SECTION 5: EDUCATION, CREDENTIALS & DIRECT CONTACT
        ===================================================================== -->
-  <footer id="contact" class="py-16 lg:py-24 aero-grid-bg reveal-section">
+  <footer id="contact" class="py-16 lg:py-24 bg-white dark:bg-[#0f141f] reveal-section transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
 
         <!-- Education & Certifications Card -->
         <div id="education" class="lg:col-span-6 hud-card rounded-xl p-6 sm:p-8 flex flex-col justify-between scroll-mt-24">
           <div>
-            <span class="font-mono text-xs tracking-widest text-sky-400 uppercase block mb-2">
+            <span class="font-mono text-xs tracking-widest text-amber-700 dark:text-amber-400 font-semibold uppercase block mb-2">
               04 // ACADEMIC CREDENTIALS
             </span>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-50 mb-6">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">
               Education &amp; Honors
             </h2>
 
             <div class="space-y-5">
-              <div class="p-4 rounded-lg bg-[#050914]/90 border border-slate-800">
+              <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <h3 class="font-display font-bold text-lg text-slate-50">Purdue University</h3>
-                  <span class="font-mono text-xs text-sky-400">Aug 2025 &ndash; May 2029</span>
+                  <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Purdue University</h3>
+                  <span class="font-mono text-xs text-slate-600 dark:text-slate-400 font-medium">Aug 2025 &ndash; May 2029</span>
                 </div>
-                <p class="text-slate-300 text-sm font-medium">
+                <p class="text-slate-800 dark:text-slate-200 text-sm font-medium">
                   B.S. in Aeronautical &amp; Astronautical Engineering
                 </p>
-                <p class="text-slate-400 text-xs mt-1">
-                  Indianapolis, IN &bull; <span class="text-amber-300 font-medium">Honors College</span> &bull; Cumulative GPA: <span class="text-slate-100 font-semibold">3.38 / 4.00</span>
+                <p class="text-slate-600 dark:text-slate-400 text-xs mt-1">
+                  Indianapolis, IN &bull; <span class="text-amber-700 dark:text-amber-400 font-semibold">Honors College</span> &bull; Cumulative GPA: <span class="text-slate-900 dark:text-white font-semibold">3.38 / 4.00</span>
                 </p>
               </div>
 
-              <div class="p-4 rounded-lg bg-[#050914]/90 border border-slate-800">
+              <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
                 <div class="flex items-center justify-between mb-1">
-                  <h4 class="font-mono text-xs uppercase text-sky-400 tracking-wider">Certifications &amp; Recognition</h4>
+                  <h4 class="font-mono text-xs uppercase text-amber-700 dark:text-amber-400 font-semibold tracking-wider">Certifications &amp; Recognition</h4>
                 </div>
-                <ul class="text-sm text-slate-300 space-y-2 mt-2">
+                <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-2 mt-2">
                   <li class="flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400"></span>
                     <span>1st Place Winner &mdash; HSPA Design &amp; Build Competition (Clean Water Systems)</span>
                   </li>
                   <li class="flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 dark:bg-slate-400"></span>
                     <span>MATLAB Onramp Certification (MathWorks, Aug 2023)</span>
                   </li>
                   <li class="flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 dark:bg-slate-400"></span>
                     <span>NASA Indiana Space Grant Consortium Intern</span>
                   </li>
                 </ul>
@@ -613,49 +646,49 @@
         <!-- Direct Contact & Deployment Readiness Card -->
         <div class="lg:col-span-6 hud-card rounded-xl p-6 sm:p-8 flex flex-col justify-between">
           <div>
-            <span class="font-mono text-xs tracking-widest text-sky-400 uppercase block mb-2">
+            <span class="font-mono text-xs tracking-widest text-amber-700 dark:text-amber-400 font-semibold uppercase block mb-2">
               05 // COMMUNICATIONS &amp; READINESS
             </span>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-50 mb-3">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-3">
               Connect for Engineering &amp; Internship Opportunities
             </h2>
-            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
               Available for 10&ndash;12 week full-time engineering and construction operations internships (40 hrs/week). Equipped with reliable personal transportation and ready for job-site, lab, or office deployment.
             </p>
 
             <!-- One-Click Copy Contact Channels -->
             <div class="space-y-3">
               <!-- Email Box -->
-              <div class="flex items-center justify-between gap-3 p-3.5 rounded-lg bg-[#050914]/90 border border-slate-800">
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
                 <div class="min-w-0">
-                  <span class="font-mono text-[10px] text-slate-400 uppercase block">DIRECT EMAIL</span>
-                  <a href="mailto:manuel17@purdue.edu" class="text-slate-100 hover:text-sky-400 font-mono text-sm truncate block">
+                  <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400 uppercase block">DIRECT EMAIL</span>
+                  <a href="mailto:manuel17@purdue.edu" class="text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 font-mono text-sm font-medium truncate block">
                     manuel17@purdue.edu
                   </a>
                 </div>
-                <button type="button" onclick="copyText('manuel17@purdue.edu', 'Email address copied to clipboard')" class="shrink-0 px-3.5 py-2 rounded-md bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 font-mono text-xs transition-all">
+                <button type="button" onclick="copyText('manuel17@purdue.edu', 'Email address copied to clipboard')" class="shrink-0 px-3.5 py-2 rounded-md bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-600 font-mono text-xs font-medium transition-all">
                   Copy Email
                 </button>
               </div>
 
               <!-- Phone Box -->
-              <div class="flex items-center justify-between gap-3 p-3.5 rounded-lg bg-[#050914]/90 border border-slate-800">
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
                 <div>
-                  <span class="font-mono text-[10px] text-slate-400 uppercase block">DIRECT PHONE</span>
-                  <a href="tel:2025906022" class="text-slate-100 hover:text-sky-400 font-mono text-sm block">
+                  <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400 uppercase block">DIRECT PHONE</span>
+                  <a href="tel:2025906022" class="text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-amber-400 font-mono text-sm font-medium block">
                     202-590-6022
                   </a>
                 </div>
-                <button type="button" onclick="copyText('202-590-6022', 'Phone number copied to clipboard')" class="shrink-0 px-3.5 py-2 rounded-md bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 font-mono text-xs transition-all">
+                <button type="button" onclick="copyText('202-590-6022', 'Phone number copied to clipboard')" class="shrink-0 px-3.5 py-2 rounded-md bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-600 font-mono text-xs font-medium transition-all">
                   Copy Phone
                 </button>
               </div>
             </div>
           </div>
 
-          <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-400">
+          <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
             <span>&copy; 2026 MAXIMILIANNE MANUEL</span>
-            <span class="text-sky-400/80">AEROSPACE &amp; SYSTEMS PORTFOLIO</span>
+            <span class="text-slate-800 dark:text-slate-200 font-semibold">AEROSPACE &amp; SYSTEMS PORTFOLIO</span>
           </div>
         </div>
       </div>
@@ -665,27 +698,27 @@
   <!-- =====================================================================
        TECHNICAL DOSSIER MODAL (INTERACTIVE PROJECT INSPECTOR)
        ===================================================================== -->
-  <div id="dossierModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="hud-card w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-xl p-6 sm:p-8 shadow-2xl border border-sky-400/40">
+  <div id="dossierModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 dark:bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white dark:bg-[#131924] w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-700">
       <!-- Modal Top Header -->
-      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4 mb-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4 mb-5">
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span id="modalCategory" class="px-2.5 py-0.5 rounded bg-sky-500/15 border border-sky-400/30 font-mono text-[11px] text-sky-300 uppercase">
+            <span id="modalCategory" class="px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-800 dark:text-slate-200 font-semibold uppercase">
               CATEGORY
             </span>
-            <span id="modalTimeline" class="font-mono text-xs text-slate-400">
+            <span id="modalTimeline" class="font-mono text-xs text-slate-500 dark:text-slate-400">
               TIMELINE
             </span>
           </div>
-          <h3 id="modalTitle" class="font-display text-xl sm:text-2xl font-bold text-slate-50">
+          <h3 id="modalTitle" class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
             Project Title
           </h3>
-          <p id="modalRole" class="font-mono text-xs text-sky-400 mt-1">
+          <p id="modalRole" class="font-mono text-xs text-amber-700 dark:text-amber-400 font-semibold mt-1">
             Role
           </p>
         </div>
-        <button type="button" onclick="closeDossier()" aria-label="Close Technical Dossier" class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-sky-400 hover:border-sky-400 transition-colors">
+        <button type="button" onclick="closeDossier()" aria-label="Close Technical Dossier" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -695,29 +728,29 @@
       <!-- Modal Body Content -->
       <div class="space-y-5 text-sm">
         <div>
-          <h4 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-1.5">Mission &amp; Project Overview</h4>
-          <p id="modalOverview" class="text-slate-300 leading-relaxed"></p>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold mb-1.5">Mission &amp; Project Overview</h4>
+          <p id="modalOverview" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
         </div>
 
         <div>
-          <h4 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-2">Technical Execution &amp; Deliverables</h4>
-          <ul id="modalDeliverables" class="space-y-2 text-slate-300"></ul>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold mb-2">Technical Execution &amp; Deliverables</h4>
+          <ul id="modalDeliverables" class="space-y-2 text-slate-700 dark:text-slate-300"></ul>
         </div>
 
-        <div class="p-4 rounded-lg bg-[#050914]/90 border border-slate-800">
-          <h4 class="font-mono text-xs uppercase tracking-wider text-amber-400 mb-1">Engineering &amp; Field Impact</h4>
-          <p id="modalImpact" class="text-slate-300 leading-relaxed text-xs sm:text-sm"></p>
+        <div class="p-4 rounded-lg bg-amber-50/70 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30">
+          <h4 class="font-mono text-xs uppercase tracking-wider text-amber-800 dark:text-amber-400 font-semibold mb-1">Engineering &amp; Field Impact</h4>
+          <p id="modalImpact" class="text-slate-700 dark:text-slate-300 leading-relaxed text-xs sm:text-sm"></p>
         </div>
 
         <div>
-          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-2">Tools, Hardware &amp; Competencies</h4>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold mb-2">Tools, Hardware &amp; Competencies</h4>
           <div id="modalTags" class="flex flex-wrap gap-2"></div>
         </div>
       </div>
 
       <!-- Modal Footer -->
-      <div class="mt-6 pt-4 border-t border-slate-800 flex justify-end">
-        <button type="button" onclick="closeDossier()" class="px-5 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono text-xs font-bold uppercase tracking-wider transition-colors">
+      <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+        <button type="button" onclick="closeDossier()" class="px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-mono text-xs font-bold uppercase tracking-wider transition-colors">
           Close Dossier
         </button>
       </div>
@@ -727,8 +760,8 @@
   <!-- =====================================================================
        NON-INTRUSIVE COPY TOAST NOTIFICATION
        ===================================================================== -->
-  <div id="copyToast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-[#0b132b] border border-sky-400 text-slate-100 shadow-xl font-mono text-xs">
-    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+  <div id="copyToast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-slate-900 dark:bg-slate-800 border border-slate-700 text-white shadow-xl font-mono text-xs">
+    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
     <span id="toastMessage">Copied to clipboard</span>
   </div>
 
@@ -984,8 +1017,8 @@
       projectGrid.innerHTML = filtered.map(item => {
         const isGoldBadge = item.badge === '1ST PLACE';
         const badgeClasses = isGoldBadge
-          ? 'bg-amber-500/15 border-amber-400/40 text-amber-300 font-semibold'
-          : 'bg-sky-500/15 border-sky-400/30 text-sky-300';
+          ? 'bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-400 font-semibold'
+          : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-semibold';
 
         return `
           <article class="hud-card rounded-xl p-6 flex flex-col justify-between cursor-pointer group" onclick="openDossier('${item.id}')">
@@ -994,31 +1027,31 @@
                 <span class="px-2.5 py-0.5 rounded border font-mono text-[10px] uppercase tracking-wider ${badgeClasses}">
                   ${item.badge}
                 </span>
-                <span class="font-mono text-[11px] text-slate-400">${item.timeline}</span>
+                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${item.timeline}</span>
               </div>
 
-              <h3 class="font-display text-lg font-bold text-slate-50 group-hover:text-sky-300 transition-colors leading-snug mb-1.5">
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white group-hover:text-amber-800 dark:group-hover:text-amber-400 transition-colors leading-snug mb-1.5">
                 ${item.title}
               </h3>
 
-              <p class="font-mono text-[11px] text-sky-400/90 mb-3">
+              <p class="font-mono text-[11px] text-amber-700 dark:text-amber-400 font-medium mb-3">
                 ${item.role}
               </p>
 
-              <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-5">
                 ${item.summary}
               </p>
             </div>
 
-            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
               <div class="flex flex-wrap gap-1.5">
                 ${item.tags.slice(0, 2).map(tag => `
-                  <span class="px-2 py-0.5 rounded bg-slate-900/90 border border-slate-700/90 font-mono text-[10px] text-slate-300">
+                  <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[10px] text-slate-700 dark:text-slate-300">
                     ${tag}
                   </span>
                 `).join('')}
               </div>
-              <span class="font-mono text-xs text-sky-400 group-hover:translate-x-1 transition-transform shrink-0">
+              <span class="font-mono text-xs text-amber-700 dark:text-amber-400 font-semibold group-hover:translate-x-1 transition-transform shrink-0">
                 Dossier &rarr;
               </span>
             </div>
@@ -1031,12 +1064,12 @@
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => {
-          b.classList.remove('active', 'bg-sky-500', 'text-slate-950', 'font-semibold');
-          b.classList.add('bg-[#0b132b]', 'text-slate-300', 'border', 'border-slate-700');
+          b.classList.remove('active', 'bg-slate-900', 'dark:bg-amber-500', 'text-white', 'dark:text-slate-950', 'font-semibold');
+          b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
         });
 
-        btn.classList.add('active', 'bg-sky-500', 'text-slate-950', 'font-semibold');
-        btn.classList.remove('bg-[#0b132b]', 'text-slate-300', 'border', 'border-slate-700');
+        btn.classList.add('active', 'bg-slate-900', 'dark:bg-amber-500', 'text-white', 'dark:text-slate-950', 'font-semibold');
+        btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
 
         renderProjects(btn.dataset.filter);
       });
@@ -1058,13 +1091,13 @@
 
       document.getElementById('modalDeliverables').innerHTML = item.deliverables.map(d => `
         <li class="flex items-start gap-2.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400 mt-2 shrink-0"></span>
           <span>${d}</span>
         </li>
       `).join('');
 
       document.getElementById('modalTags').innerHTML = item.tags.map(t => `
-        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">
+        <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs text-slate-800 dark:text-slate-200">
           ${t}
         </span>
       `).join('');
@@ -1129,6 +1162,40 @@
     document.querySelectorAll('.mobile-nav-item').forEach(link => {
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
+
+    // Dark Mode Theme Toggle Logic
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const mobileThemeToggleBtn = document.getElementById('mobileThemeToggleBtn');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+    const mobileSunIcon = document.getElementById('mobileSunIcon');
+    const mobileMoonIcon = document.getElementById('mobileMoonIcon');
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
+      mobileSunIcon.classList.toggle('hidden', !isDark);
+      mobileMoonIcon.classList.toggle('hidden', isDark);
+      try {
+        localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    // Load saved theme preference (defaults to crisp light mode)
+    let savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem('portfolio-theme');
+    } catch (e) {}
+    applyTheme(savedTheme === 'dark');
+
+    function toggleTheme() {
+      const isCurrentlyDark = document.documentElement.classList.contains('dark');
+      applyTheme(!isCurrentlyDark);
+    }
+
+    themeToggleBtn.addEventListener('click', toggleTheme);
+    mobileThemeToggleBtn.addEventListener('click', toggleTheme);
 
     // Scroll Reveal Observer & Active Nav Highlighting
     const revealSections = document.querySelectorAll('.reveal-section');
