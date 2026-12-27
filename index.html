@@ -1,997 +1,1167 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Max Manuel | Engineering Portfolio</title>
-
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-
-        *{
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        html{
-            scroll-behavior: smooth;
-        }
-
-        body{
-            background-color: #071426;
-            color: white;
-            overflow-x: hidden;
-        }
-
-        /* ================= NAVBAR ================= */
-
-        .navbar{
-            background-color: rgba(5, 15, 30, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 18px 5%;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-        }
-
-        .navbar-brand{
-            color: white;
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .navbar-brand:hover{
-            color: #5da9ff;
-        }
-
-        .nav-link{
-            color: white;
-            margin-left: 20px;
-            transition: 0.3s;
-            font-weight: 400;
-        }
-
-        .nav-link:hover{
-            color: #5da9ff;
-        }
-
-        /* ================= HERO ================= */
-
-        .hero{
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 100px 8%;
-            background:
-            linear-gradient(rgba(7,20,38,0.85), rgba(7,20,38,0.92)),
-            url('INSERT HERO IMAGE HERE');
-            background-size: cover;
-            background-position: center;
-        }
-
-        .hero-content{
-            max-width: 700px;
-        }
-
-        .hero h1{
-            font-size: 4rem;
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        .hero span{
-            color: #5da9ff;
-        }
-
-        .hero p{
-            margin-top: 25px;
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #d6d6d6;
-        }
-
-        .hero-buttons{
-            margin-top: 35px;
-        }
-
-        .btn-main{
-            background-color: #5da9ff;
-            color: white;
-            padding: 14px 30px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 500;
-            margin-right: 15px;
-            transition: 0.3s;
-            display: inline-block;
-        }
-
-        .btn-main:hover{
-            background-color: #2d7ddd;
-        }
-
-        .btn-outline-custom{
-            border: 2px solid #5da9ff;
-            color: #5da9ff;
-            padding: 12px 28px;
-            border-radius: 10px;
-            text-decoration: none;
-            transition: 0.3s;
-            display: inline-block;
-        }
-
-        .btn-outline-custom:hover{
-            background-color: #5da9ff;
-            color: white;
-        }
-
-        /* ================= SECTIONS ================= */
-
-        section{
-            padding: 100px 8%;
-        }
-
-        .section-title{
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-title h2{
-            font-size: 2.8rem;
-            font-weight: 700;
-        }
-
-        .section-title p{
-            color: #c0c0c0;
-            margin-top: 10px;
-        }
-
-        /* ================= ABOUT ================= */
-
-        .about{
-            background-color: #0c1f38;
-        }
-
-        .about-box{
-            background-color: #102540;
-            padding: 50px;
-            border-radius: 20px;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .about-box h2{
-            margin-bottom: 25px;
-        }
-
-        .about-box p{
-            line-height: 1.9;
-            color: #d5d5d5;
-        }
-
-        /* ================= FEATURED PROJECTS ================= */
-
-        .carousel-item{
-            padding: 20px;
-        }
-
-        .featured-card{
-            background-color: #102540;
-            border-radius: 20px;
-            overflow: hidden;
-            transition: 0.3s;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .featured-card:hover{
-            transform: translateY(-8px);
-        }
-
-        .project-image{
-            height: 320px;
-            background-color: #173459;
-
-            /* INSERT PROJECT IMAGE */
-        }
-
-        .project-content{
-            padding: 30px;
-        }
-
-        .project-content h3{
-            margin-bottom: 15px;
-        }
-
-        .project-content p{
-            color: #d0d0d0;
-            line-height: 1.8;
-        }
-
-        /* ================= PROJECT GRID ================= */
-
-        .projects-grid{
-            background-color: #0c1f38;
-        }
-
-        .project-card{
-            background-color: #102540;
-            border-radius: 20px;
-            overflow: hidden;
-            height: 100%;
-            transition: 0.3s;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .project-card:hover{
-            transform: translateY(-8px);
-        }
-
-        .card-image{
-            height: 220px;
-            background-color: #173459;
-
-            /* INSERT PROJECT IMAGE */
-        }
-
-        .card-content{
-            padding: 25px;
-        }
-
-        .card-content h4{
-            margin-bottom: 15px;
-        }
-
-        .card-content p{
-            color: #cfcfcf;
-            line-height: 1.7;
-        }
-
-        .tech-tags{
-            margin-top: 15px;
-        }
-
-        .tech-tags span{
-            display: inline-block;
-            background-color: rgba(93,169,255,0.15);
-            color: #5da9ff;
-            padding: 6px 12px;
-            border-radius: 50px;
-            margin-right: 8px;
-            margin-top: 8px;
-            font-size: 0.85rem;
-        }
-
-        .read-more-btn{
-            margin-top: 20px;
-        }
-
-        /* ================= CONTACT ================= */
-
-        .contact{
-            text-align: center;
-        }
-
-        .contact-box{
-            background-color: #102540;
-            padding: 50px;
-            border-radius: 20px;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .contact-links{
-            margin-top: 40px;
-        }
-
-        .contact-links a{
-            display: inline-block;
-            margin: 15px;
-            padding: 15px 25px;
-            background-color: rgba(93,169,255,0.12);
-            color: white;
-            text-decoration: none;
-            border-radius: 12px;
-            transition: 0.3s;
-        }
-
-        .contact-links a:hover{
-            background-color: #5da9ff;
-            transform: translateY(-5px);
-        }
-
-        /* ================= FOOTER ================= */
-
-        footer{
-            background-color: #050d18;
-            padding: 30px;
-            text-align: center;
-            color: #bdbdbd;
-        }
-
-        /* ================= RESPONSIVE ================= */
-
-        @media(max-width: 768px){
-
-            .hero{
-                text-align: center;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maximilianne Manuel | Aeronautical &amp; Astronautical Engineering Portfolio</title>
+
+  <!-- Google Fonts: Inter, Space Grotesk, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            aero: {
+              bg: '#050914',
+              surface: '#0b132b',
+              panel: '#111c3a',
+              border: '#1e293b',
+              cyan: '#38bdf8',
+              amber: '#f59e0b',
             }
-
-            .hero h1{
-                font-size: 2.8rem;
-            }
-
-            .hero-buttons a{
-                display: block;
-                margin-bottom: 20px;
-            }
-
+          }
         }
+      }
+    };
+  </script>
 
-    </style>
+  <style>
+    /* Aerospace & Defense Telemetry Styling */
+    body {
+      background-color: #081226;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
 
+    /* Solid Dark Blue Background */
+    .aero-grid-bg {
+      background-color: #081226;
+    }
+
+    /* Defense Telemetry Corner Brackets */
+    .hud-card {
+      position: relative;
+      background-color: #0d1b36;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+
+    .hud-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .hud-card::before,
+    .hud-card::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      transition: border-color 0.28s ease, width 0.28s ease, height 0.28s ease;
+    }
+
+    .hud-card::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid rgba(56, 189, 248, 0.45);
+      border-left: 2px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .hud-card::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid rgba(56, 189, 248, 0.45);
+      border-right: 2px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .hud-card:hover::before,
+    .hud-card:hover::after {
+      border-color: #38bdf8;
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Orbital Telemetry Animation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .orbit-cw {
+      transform-origin: center;
+      animation: spinSlow 42s linear infinite;
+    }
+    .orbit-ccw {
+      transform-origin: center;
+      animation: spinReverse 28s linear infinite;
+    }
+
+    /* Scroll-Triggered Reveal Transitions */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050914;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+
+    /* Active Nav Indicator */
+    .nav-link.active {
+      color: #38bdf8;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #38bdf8;
+      border-radius: 2px;
+    }
+  </style>
 </head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-<body>
+  <!-- =====================================================================
+       STICKY NAVIGATION BAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#081226]/95 border-b border-sky-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Callsign -->
+        <a href="#overview" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-sky-500/10 border border-sky-400/40 flex items-center justify-center group-hover:border-sky-400 transition-colors">
+            <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-base sm:text-lg tracking-wide text-slate-50 block leading-none">
+              MAXIMILIANNE MANUEL
+            </span>
+            <span class="font-mono text-[10px] tracking-widest text-sky-400/90 uppercase">
+              AERO / ASTRO ENGINEERING
+            </span>
+          </div>
+        </a>
 
-    <!-- ================= NAVBAR ================= -->
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300" aria-label="Primary Navigation">
+          <a href="#overview" class="nav-link relative py-1 hover:text-sky-400 transition-colors">Overview</a>
+          <a href="#featured" class="nav-link relative py-1 hover:text-sky-400 transition-colors">Key Projects</a>
+          <a href="#education" class="nav-link relative py-1 hover:text-sky-400 transition-colors">Education</a>
+          <a href="#capabilities" class="nav-link relative py-1 hover:text-sky-400 transition-colors">Certifications</a>
+          <a href="Manuel Resume_2.pdf" target="_blank" rel="noopener noreferrer" class="relative py-1 hover:text-sky-400 transition-colors">Resume</a>
+          <a href="#contact" class="nav-link relative py-1 hover:text-sky-400 transition-colors">Contact</a>
+        </nav>
 
-    <nav class="navbar navbar-expand-lg fixed-top">
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Navigation" class="md:hidden p-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 hover:border-sky-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
 
-        <div class="container-fluid">
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-[#0b132b] border-b border-sky-500/20 px-4 pt-3 pb-5 space-y-2">
+      <a href="#overview" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Overview</a>
+      <a href="#featured" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Key Projects</a>
+      <a href="#education" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Education</a>
+      <a href="#capabilities" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Certifications</a>
+      <a href="Manuel Resume_2.pdf" target="_blank" rel="noopener noreferrer" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Resume</a>
+      <a href="#contact" class="mobile-nav-item block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Contact</a>
+    </div>
+  </header>
 
-            <a class="navbar-brand" href="#">
-                Max Manuel
-            </a>
-
-            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-
-                <span class="navbar-toggler-icon"></span>
-
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarNav">
-
-                <ul class="navbar-nav ms-auto">
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">
-                            About Me
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#featured">
-                            Featured Projects
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#projects">
-                            All Projects
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact">
-                            Contact
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="resume.pdf" target="_blank">
-                            Resume
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
+  <!-- =====================================================================
+       SECTION 1: HERO MISSION OVERVIEW & TELEMETRY
+       ===================================================================== -->
+  <section id="overview" class="relative aero-grid-bg border-b border-sky-500/15 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24 relative z-10">
+      <div class="max-w-3xl space-y-6">
+        <div class="space-y-3">
+          <p class="font-mono text-xs sm:text-sm tracking-widest text-slate-400 uppercase">
+            Purdue University &bull; B.S. Aeronautical &amp; Astronautical Engineering
+          </p>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-50 leading-[1.08]">
+            Maximilianne Manuel
+          </h1>
+          <h2 class="text-lg sm:text-xl font-medium text-sky-300/95 leading-snug">
+            Systems Integration, Physical Fabrication &amp; Technical Operations
+          </h2>
         </div>
 
-    </nav>
-
-    <!-- ================= HERO ================= -->
-
-    <section class="hero">
-
-        <div class="hero-content">
-
-            <h1>
-                Engineering the Future Through
-                <span>Innovation</span>
-            </h1>
-
-            <p>
-                Aspiring Mechanical Engineer passionate about robotics,
-                sustainable technology, and engineering leadership.
-                Experienced in project development, programming,
-                and collaborative innovation through competitive robotics
-                and STEM leadership initiatives.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#projects" class="btn-main">
-                    View Projects
-                </a>
-
-                <a href="#contact" class="btn-outline-custom">
-                    Contact Me
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= ABOUT ================= -->
-
-    <section class="about" id="about">
-
-        <div class="container">
-
-            <div class="about-box">
-
-                <h2>About Me</h2>
-
-                <p>
-                    I am a mechanical engineering major at Purdue University who is passionate about applying gained knowledge 
-                    to furthering efficiency and attacking real-world problems. My experience spans robotics, programming, 
-                    machining, and collaborative STEM initiatives. I aspire to contribute to the future
-                    of sustainable technology and mechanical engineering through impactful design and research.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= FEATURED PROJECTS ================= -->
-
-    <section id="featured">
-
-        <div class="section-title">
-
-            <h2>Featured Projects</h2>
-
-            <p>
-                Highlighted engineering and programming work.
-            </p>
-
-        </div>
-
-        <div id="projectCarousel" class="carousel slide" data-bs-ride="carousel">
-
-            <div class="carousel-inner">
-
-                <!-- PROJECT 1 -->
-
-                <div class="carousel-item active">
-
-                    <div class="featured-card">
-
-                        <div class="project-image">
-
-                            <!-- INSERT PROJECT IMAGE -->
-
-                        </div>
-
-                        <div class="project-content">
-
-                            <h3>Arduino Tutorial Series</h3>
-
-                            <p>
-                                Developed a structured embedded systems tutorial series covering GPIO, PWM, 
-                                serial communication, and sensor integration on Arduino platforms while 
-                                maintaining a social media platform to promote it.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- PROJECT 2 -->
-
-                <div class="carousel-item">
-
-                    <div class="featured-card">
-
-                        <div class="project-image">
-
-                            <!-- INSERT PROJECT IMAGE -->
-
-                        </div>
-
-                        <div class="project-content">
-
-                            <h3>EPICS CRM Design for Shafer Leadership</h3>
-
-                            <p>
-                                Utilized AI tools such as Replit to design and develop a company CRM for Shafer Leadership
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- PROJECT 3 -->
-
-                <div class="carousel-item">
-
-                    <div class="featured-card">
-
-                        <div class="project-image">
-
-                            <!-- INSERT PROJECT IMAGE -->
-
-                        </div>
-
-                        <div class="project-content">
-
-                            <h3>UMD Fire Protection Engineering Challenge Build</h3>
-
-                            <p>
-                               Utilized Fusion360 to CAD a model house with a fire system that would detect, 
-                               notify, and surpress a fire set anywhere in the house and then implememnted these 
-                               systems using arduino programming through sensors and serial communication.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- PROJECT 4 -->
-
-                <div class="carousel-item">
-
-                    <div class="featured-card">
-
-                        <div class="project-image">
-                            
-                            <!--INSERT PROJECT IMAGE-->
-
-                        </div>
-
-                        <div class="project-content">
-
-                            <h3>VEX Competition Robots</h3>
-
-                            <p>
-                                Fabricated and assembled competition robot subsystems for VEX U robotics competitions 
-                                using CAD-guided manufacturing and mechanical integration techniques.
-                                <br>
-                                Maintained detailed engineering documentation, design logs, and progress reports for iterative robot development
-
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PROJECT 5 -->
-
-                <div class="carousel-item">
-
-                    <div class="featured-card">
-
-                        <div class="project-image">
-                            
-                            <!--INSERT PROJECT IMAGE-->
-
-                        </div>
-
-                        <div class="project-content">
-
-                            <h3>EPICS Safety Room Redesign with the Indianapolis Fire Department</h3>
-
-                            <p>
-                                Contributed to the design and creation of an interactive fire safety room using CAD models, 
-                                automated electrical systems, and technical sketches.
-                                <br>
-                                Acted as primary contact between the project team and the Indianapolis Fire Department
-
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <button class="carousel-control-prev" type="button" data-bs-target="#projectCarousel" data-bs-slide="prev">
-
-                <span class="carousel-control-prev-icon"></span>
-
-            </button>
-
-            <button class="carousel-control-next" type="button" data-bs-target="#projectCarousel" data-bs-slide="next">
-
-                <span class="carousel-control-next-icon"></span>
-
-            </button>
-
-        </div>
-
-    </section>
-
-    <!-- ================= ALL PROJECTS ================= -->
-
-    <section class="projects-grid" id="projects">
-
-        <div class="section-title">
-
-            <h2>All Projects</h2>
-
-            <p>
-                Additional engineering and programming work.
-            </p>
-
-        </div>
-
-        <div class="container">
-
-            <div class="row g-4">
-
-                <!-- PROJECT CARD 1 -->
-
-                <div class="col-lg-4">
-
-                    <div class="project-card">
-
-                        <div class="card-image">
-
-                            <!-- INSERT PROJECT IMAGE -->
-
-                        </div>
-
-                        <div class="card-content">
-
-                            <h4>Arduino Security System</h4>
-
-                            <p>
-                                Embedded systems project using ultrasonic
-                                sensors, and programmed automation.
-                            </p>
-
-                            <div class="tech-tags">
-
-                                <span>Arduino</span>
-                                <span>Sensors</span>
-                                <span>Embedded Systems</span>
-                                <span>Automation</span>
-
-                            </div>
-
-                            <button class="btn btn-primary read-more-btn"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#project1">
-
-                                Read More
-
-                            </button>
-
-                            <div class="collapse mt-3" id="project1">
-
-                                <p>
-                                    This project focused on creating a
-                                    system wherein a user enters a password 
-                                    to open a lock. An ultrasonic sensor is used to 
-                                    track when there is a person near the lock 
-                                    and alert the owner when a person is very close 
-                                    and/or attempting to crack the lock.
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- PROJECT CARD 2 -->
-
-                <div class="col-lg-4">
-
-                    <div class="project-card">
-
-                        <div class="card-image">
-
-                            <!-- INSERT PROJECT IMAGE -->
-
-                        </div>
-
-                        <div class="card-content">
-
-                            <h4>Flight Simulation Calculator</h4>
-
-                            <p>
-                                Utilized pyhton and its various libraries to create a sandbox aimed
-                                at aviation enthusiasts to design an aircraft for a specific purpose 
-                                and recieve feedback on the design.
-                            </p>
-
-                            <div class="tech-tags">
-
-                                <span>Python</span>
-                                <span>Python Libraries</span>
-                                <span>Simulation</span>
-                                <span>Interactive User Experience</span>
-
-                            </div>
-
-                            <button class="btn btn-primary read-more-btn"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#project2">
-
-                                Read More
-
-                            </button>
-
-                            <div class="collapse mt-3" id="project2">
-
-                                <p>
-                                    A basic calculator to provide a sandbox wherein those
-                                interested in the aviation can plug and play various 
-                                features such as wing area, wingspan, estimated weight,
-                                engine type, altitude, purpose, zero lift drag coefficient, 
-                                and oswald efficiency. A series of calculations such as aspect ratio,
-                                induced drag factor, drag coefficient, drag, lift, lift to drag ratio, 
-                                and air density are preformed and based on these, it is determiend 
-                                whether or not the numbers inputed will generate a good or bad aircraft 
-                                design for the desired purpose and why as well as what can be updated. All of
-                                the information is stored in a dashboard that the user can later reference
-                                when further desinging.
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- PROJECT CARD 3 -->
-
-                <div class="col-lg-4">
-
-                    <div class="project-card">
-
-                        <div class="card-image">
-
-                            <!-- INSERT PROJECT IMAGE -->
-
-                        </div>
-
-                        <div class="card-content">
-
-                            <h4>Flight Information Website</h4>
-
-                            <p>
-                                Designed and programmed an informational website regarding
-                                planes using HTML, CSS, and Bootstrap
-                            </p>
-
-                            <div class="tech-tags">
-
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>Bootstrap</span>
-
-                            </div>
-
-                            <button class="btn btn-primary read-more-btn"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#project2">
-
-                                Read More
-
-                            </button>
-
-                            <div class="collapse mt-3" id="project3">
-
-                                <p>
-                                An informational wesbite to give readers information regarding military planes.
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- PROJECT CARD 4 -->
-
-                <div class="col-lg-4">
-
-                    <div class="project-card">
-
-                        <div class="card-image">
-
-                            <!-- INSERT PROJECT IMAGE -->
-
-                        </div>
-
-                        <div class="card-content">
-
-                            <h4>Portfolio Website</h4>
-
-                            <p>
-                                Developed a modern engineering portfolio
-                                using responsive web development practices.
-                            </p>
-
-                            <div class="tech-tags">
-
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>Bootstrap</span>
-
-                            </div>
-
-                            <button class="btn btn-primary read-more-btn"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#project3">
-
-                                Read More
-
-                            </button>
-
-                            <div class="collapse mt-3" id="project3">
-
-                                <p>
-                                    This project focused on creating a clean,
-                                    modern, and professional engineering
-                                    portfolio website optimized for recruiters
-                                    and employers.
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- PROJECT CARD 5 -->
-
-                <div class="col-lg-4">
-
-                    <div class="project-card">
-
-                        <div class="card-image">
-
-                            <!-- INSERT PROJECT IMAGE -->
-
-                        </div>
-
-                        <div class="card-content">
-
-                            <h4>EPICS High School website Redesign</h4>
-
-                            <p>
-                                Developed an updated website for a high school to have a More
-                                userfriendly design.
-                            </p>
-
-                            <div class="tech-tags">
-
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>Bootstrap</span>
-
-                            </div>
-
-                            <button class="btn btn-primary read-more-btn"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#project3">
-
-                                Read More
-
-                            </button>
-
-                            <div class="collapse mt-3" id="project3">
-
-                                <p>
-                                    This project focused on creating a clean,
-                                    modern, and professional high school wesbite optimized
-                                    for giving an exemplorary usre experience as well as 
-                                    ease of finding information.
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= CONTACT ================= -->
-
-    <section class="contact" id="contact">
-
-        <div class="section-title">
-
-            <h2>Contact Me</h2>
-
-            <p>
-                Let's connect and collaborate.
-            </p>
-
-        </div>
-
-        <div class="container">
-
-            <div class="contact-box">
-
-                <div class="contact-links">
-
-                    <a href="mailto:your@email.com">
-                        📧 Email
-                    </a>
-
-                    <a href="tel:+11234567890">
-                        📱 Phone
-                    </a>
-
-                    <a href="https://instagram.com/YOURUSERNAME" target="_blank">
-                        📸 Instagram
-                    </a>
-
-                    <a href="https://linkedin.com/in/YOURUSERNAME" target="_blank">
-                        💼 LinkedIn
-                    </a>
-
-                    <a href="https://github.com/YOURUSERNAME" target="_blank">
-                        💻 GitHub
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer>
-
-        <p>
-            Max Manuel © 2026 | Engineering Portfolio
+        <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Driven by the tangible progression of engineering—taking raw materials, machined parts, and technical drawings and building them into working systems. Experienced across aerodynamic propulsion research, full-scale life-safety MEP builds, robotics manufacturing, and disciplined revision-log documentation.
         </p>
 
-    </footer>
+        <!-- Primary CTA Buttons -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#projects" class="px-6 py-3.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm tracking-wide transition-all flex items-center gap-2">
+            <span>View Projects</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a href="Manuel Resume_2.pdf" target="_blank" rel="noopener noreferrer" download="Manuel Resume_2.pdf" class="px-6 py-3.5 rounded-lg bg-[#0b132b] hover:bg-[#111c3a] text-slate-100 border border-slate-700 hover:border-sky-400/60 text-sm font-medium transition-all flex items-center gap-2">
+            <span>Download Resume</span>
+            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+          </a>
+        </div>
+      </div>
 
-    <!-- Bootstrap Script -->
+      <!-- Key Metrics Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+        <div class="bg-[#0b132b]/80 border border-slate-800 rounded-xl p-4 sm:p-5">
+          <span class="font-mono text-xs text-sky-400 uppercase block">Academics</span>
+          <span class="font-display text-2xl sm:text-3xl font-bold text-slate-50 mt-1 block">Purdue University</span>
+          <span class="text-xs text-slate-400 mt-0.5 block">3.38 GPA &bull; Honors College</span>
+        </div>
+        <div class="bg-[#0b132b]/80 border border-slate-800 rounded-xl p-4 sm:p-5">
+          <span class="font-mono text-xs text-sky-400 uppercase block">Relevant Experience</span>
+          <span class="font-display text-2xl sm:text-3xl font-bold text-slate-50 mt-1 block">2 Years</span>
+          <span class="text-xs text-slate-400 mt-0.5 block">Hands-On Engineering &amp; Ops</span>
+        </div>
+        <div class="bg-[#0b132b]/80 border border-slate-800 rounded-xl p-4 sm:p-5">
+          <span class="font-mono text-xs text-sky-400 uppercase block">Systems &amp; Builds</span>
+          <span class="font-display text-2xl sm:text-3xl font-bold text-slate-50 mt-1 block">12+ Projects</span>
+          <span class="text-xs text-slate-400 mt-0.5 block">Aero, MEP, Robotics &amp; Ops</span>
+        </div>
+        <div class="bg-[#0b132b]/80 border border-slate-800 rounded-xl p-4 sm:p-5">
+          <span class="font-mono text-xs text-sky-400 uppercase block">Certifications</span>
+          <span class="font-display text-2xl sm:text-3xl font-bold text-slate-50 mt-1 block">2+</span>
+          <span class="text-xs text-slate-400 mt-0.5 block">Technical &amp; Engineering Credentials</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- =====================================================================
+       SECTION 2: FLAGSHIP SYSTEMS SPOTLIGHT
+       ===================================================================== -->
+  <section id="featured" class="py-16 lg:py-24 border-b border-sky-500/15 reveal-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="font-mono text-xs tracking-widest text-sky-400 uppercase block mb-2">
+            01 // MISSION-CRITICAL HIGHLIGHTS
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-50">
+            Flagship Engineering Systems
+          </h2>
+        </div>
+        <p class="text-slate-400 text-sm max-w-md">
+          Core experimental research, life-safety infrastructure, and award-winning physical builds demonstrating end-to-end engineering accountability.
+        </p>
+      </div>
 
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Flagship 1: Purdue Aerial Robotics -->
+        <article class="hud-card rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded bg-sky-500/15 border border-sky-400/30 font-mono text-[11px] text-sky-300">
+                FLIGHT SYSTEMS
+              </span>
+              <span class="font-mono text-xs text-slate-400">Aug 2026 &ndash; Present</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-50 mb-2">
+              High-Speed Remote-Controlled Aircraft &mdash; Purdue Aerial Robotics
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Collaborated on structural design, material selection, and revision-log documentation for the main landing gear of a high-speed remote-controlled competition aircraft.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">Onshape</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">Ansys</span>
+            </div>
+            <button type="button" onclick="openDossier('purdue-aerial')" class="text-sky-400 hover:text-sky-300 font-mono text-xs font-semibold flex items-center gap-1">
+              <span>Inspect</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Flagship 2: HSPA 1st Place Water System -->
+        <article class="hud-card rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded bg-amber-500/15 border border-amber-400/40 font-mono text-[11px] text-amber-300 font-semibold">
+                1ST PLACE WINNER
+              </span>
+              <span class="font-mono text-xs text-slate-400">2023 &ndash; 2024</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-50 mb-2">
+              Closed-Loop Water Intake, Reclamation &amp; Energy Scale System
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Completed the full engineering design cycle for the HSPA Design &amp; Build Competition: machined multi-stage water treatment, greywater recycling, and energy recovery chambers controlled via Arduino.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">Machining</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">Fluid Routing</span>
+            </div>
+            <button type="button" onclick="openDossier('hspa-water')" class="text-sky-400 hover:text-sky-300 font-mono text-xs font-semibold flex items-center gap-1">
+              <span>Inspect</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Flagship 3: Little Blazer Engine Assembly -->
+        <article class="hud-card rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded bg-sky-500/15 border border-sky-400/30 font-mono text-[11px] text-sky-300">
+                CAD &amp; PLM ASSEMBLY
+              </span>
+              <span class="font-mono text-xs text-slate-400">2025 &ndash; 2026</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-50 mb-2">
+              Little Blazer Engine &mdash; Multi-Component PLM &amp; NX Assembly
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Engineered and integrated a complete multi-part internal combustion engine assembly in Siemens NX, applying Product Lifecycle Management (PLM) workflows for revision control and mechanical constraint verification.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">Siemens NX</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">PLM</span>
+            </div>
+            <button type="button" onclick="openDossier('little-blazer')" class="text-sky-400 hover:text-sky-300 font-mono text-xs font-semibold flex items-center gap-1">
+              <span>Inspect</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- See All Projects Button -->
+      <div class="mt-10 flex justify-center">
+        <a href="#projects" class="px-6 py-3.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm tracking-wide transition-all inline-flex items-center gap-2">
+          <span>See All Projects</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: INTERACTIVE EXPERIENCE & PROJECT MATRIX
+       ===================================================================== -->
+  <section id="projects" class="py-16 lg:py-24 border-b border-sky-500/15 aero-grid-bg reveal-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs tracking-widest text-sky-400 uppercase block mb-2">
+            02 // COMPLETE ENGINEERING ARCHIVE
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-50">
+            Interactive Project &amp; Operations Matrix
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+            Filter by engineering domain or click any system card to inspect full technical deliverables, fabrication workflows, and transferable field impact.
+          </p>
+        </div>
+
+        <!-- Telemetry Filter Counter -->
+        <div class="font-mono text-xs bg-[#0b132b] border border-sky-500/25 px-4 py-2.5 rounded-lg text-slate-300 self-start lg:self-end">
+          ACTIVE SYSTEMS: <span id="visibleCount" class="text-sky-400 font-bold">13</span> / 13
+        </div>
+      </div>
+
+      <!-- Domain Filter Bar -->
+      <div id="filterBar" class="flex flex-wrap gap-2.5 mb-8" role="tablist" aria-label="Filter Projects by Domain">
+        <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-lg font-mono text-xs font-semibold uppercase tracking-wider bg-sky-500 text-slate-950 transition-all">
+          All Systems (13)
+        </button>
+        <button type="button" data-filter="aerospace" class="filter-btn px-4 py-2.5 rounded-lg font-mono text-xs font-medium uppercase tracking-wider bg-[#0b132b] text-slate-300 border border-slate-700 hover:border-sky-400/60 transition-all">
+          Aerospace &amp; Propulsion
+        </button>
+        <button type="button" data-filter="infrastructure" class="filter-btn px-4 py-2.5 rounded-lg font-mono text-xs font-medium uppercase tracking-wider bg-[#0b132b] text-slate-300 border border-slate-700 hover:border-sky-400/60 transition-all">
+          Life-Safety &amp; Infrastructure
+        </button>
+        <button type="button" data-filter="robotics" class="filter-btn px-4 py-2.5 rounded-lg font-mono text-xs font-medium uppercase tracking-wider bg-[#0b132b] text-slate-300 border border-slate-700 hover:border-sky-400/60 transition-all">
+          Robotics &amp; Embedded
+        </button>
+        <button type="button" data-filter="operations" class="filter-btn px-4 py-2.5 rounded-lg font-mono text-xs font-medium uppercase tracking-wider bg-[#0b132b] text-slate-300 border border-slate-700 hover:border-sky-400/60 transition-all">
+          Leadership &amp; Operations
+        </button>
+      </div>
+
+      <!-- Dynamic Project Grid -->
+      <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards injected dynamically by script -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 4: TECHNICAL CAPABILITIES & TOOLCHAIN MATRIX
+       ===================================================================== -->
+  <section id="capabilities" class="py-16 lg:py-24 border-b border-sky-500/15 reveal-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="font-mono text-xs tracking-widest text-sky-400 uppercase block mb-2">
+          03 // TECHNICAL SPECIFICATIONS
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-50">
+          Engineering Capabilities &amp; Toolchain
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+          Multi-disciplinary toolkit spanning 3D CAD/FEA simulation, shop machining and carpentry, real-time embedded control, and structured project documentation.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Quadrant 1: CAD, Simulation & Design -->
+        <div class="hud-card rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-[10px] text-sky-400 uppercase tracking-wider">SUBSYSTEM 01</span>
+              <h3 class="font-display text-lg font-bold text-slate-50">CAD, Simulation &amp; Technical Design</h3>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">SolidWorks</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Siemens NX</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">AutoCAD</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Onshape</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Ansys Simulation</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Technical Sketching</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Blueprint &amp; Drawing Review</span>
+          </div>
+        </div>
+
+        <!-- Quadrant 2: Fabrication & Physical Hardware -->
+        <div class="hud-card rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-[10px] text-sky-400 uppercase tracking-wider">SUBSYSTEM 02</span>
+              <h3 class="font-display text-lg font-bold text-slate-50">Fabrication, Shop &amp; Physical Hardware</h3>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">CNC Machining</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Carpentry &amp; Woodworking</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">3D Printing &amp; Calibration</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Rapid Prototyping</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Circuit Design &amp; Soldering</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Shop Safety &amp; QC Enforcement</span>
+          </div>
+        </div>
+
+        <!-- Quadrant 3: Programming & Embedded Systems -->
+        <div class="hud-card rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-[10px] text-sky-400 uppercase tracking-wider">SUBSYSTEM 03</span>
+              <h3 class="font-display text-lg font-bold text-slate-50">Programming, Analysis &amp; Embedded Control</h3>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="px-3 py-1.5 rounded-md bg-amber-500/10 border border-amber-400/40 text-amber-300 font-mono text-xs">MATLAB (Certified)</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Python</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">C / C++</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Arduino &amp; Raspberry Pi</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">PWM / GPIO / Interrupts</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">HTML / CSS / JS</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">GitHub</span>
+          </div>
+        </div>
+
+        <!-- Quadrant 4: Project Operations & Management -->
+        <div class="hud-card rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-[10px] text-sky-400 uppercase tracking-wider">SUBSYSTEM 04</span>
+              <h3 class="font-display text-lg font-bold text-slate-50">Project Operations &amp; Documentation</h3>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Engineering Notebooks &amp; Revision Logs</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Progress Reporting</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Gantt Chart Scheduling</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">External Stakeholder Liaison</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700 text-slate-200 font-mono text-xs">Microsoft Office Suite</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 5: EDUCATION, CREDENTIALS & DIRECT CONTACT
+       ===================================================================== -->
+  <footer id="contact" class="py-16 lg:py-24 aero-grid-bg reveal-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+        <!-- Education & Certifications Card -->
+        <div id="education" class="lg:col-span-6 hud-card rounded-xl p-6 sm:p-8 flex flex-col justify-between scroll-mt-24">
+          <div>
+            <span class="font-mono text-xs tracking-widest text-sky-400 uppercase block mb-2">
+              04 // ACADEMIC CREDENTIALS
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-50 mb-6">
+              Education &amp; Honors
+            </h2>
+
+            <div class="space-y-5">
+              <div class="p-4 rounded-lg bg-[#050914]/90 border border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <h3 class="font-display font-bold text-lg text-slate-50">Purdue University</h3>
+                  <span class="font-mono text-xs text-sky-400">Aug 2025 &ndash; May 2029</span>
+                </div>
+                <p class="text-slate-300 text-sm font-medium">
+                  B.S. in Aeronautical &amp; Astronautical Engineering
+                </p>
+                <p class="text-slate-400 text-xs mt-1">
+                  Indianapolis, IN &bull; <span class="text-amber-300 font-medium">Honors College</span> &bull; Cumulative GPA: <span class="text-slate-100 font-semibold">3.38 / 4.00</span>
+                </p>
+              </div>
+
+              <div class="p-4 rounded-lg bg-[#050914]/90 border border-slate-800">
+                <div class="flex items-center justify-between mb-1">
+                  <h4 class="font-mono text-xs uppercase text-sky-400 tracking-wider">Certifications &amp; Recognition</h4>
+                </div>
+                <ul class="text-sm text-slate-300 space-y-2 mt-2">
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                    <span>1st Place Winner &mdash; HSPA Design &amp; Build Competition (Clean Water Systems)</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                    <span>MATLAB Onramp Certification (MathWorks, Aug 2023)</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                    <span>NASA Indiana Space Grant Consortium Intern</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Contact & Deployment Readiness Card -->
+        <div class="lg:col-span-6 hud-card rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs tracking-widest text-sky-400 uppercase block mb-2">
+              05 // COMMUNICATIONS &amp; READINESS
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-50 mb-3">
+              Connect for Engineering &amp; Internship Opportunities
+            </h2>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Available for 10&ndash;12 week full-time engineering and construction operations internships (40 hrs/week). Equipped with reliable personal transportation and ready for job-site, lab, or office deployment.
+            </p>
+
+            <!-- One-Click Copy Contact Channels -->
+            <div class="space-y-3">
+              <!-- Email Box -->
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-lg bg-[#050914]/90 border border-slate-800">
+                <div class="min-w-0">
+                  <span class="font-mono text-[10px] text-slate-400 uppercase block">DIRECT EMAIL</span>
+                  <a href="mailto:manuel17@purdue.edu" class="text-slate-100 hover:text-sky-400 font-mono text-sm truncate block">
+                    manuel17@purdue.edu
+                  </a>
+                </div>
+                <button type="button" onclick="copyText('manuel17@purdue.edu', 'Email address copied to clipboard')" class="shrink-0 px-3.5 py-2 rounded-md bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 font-mono text-xs transition-all">
+                  Copy Email
+                </button>
+              </div>
+
+              <!-- Phone Box -->
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-lg bg-[#050914]/90 border border-slate-800">
+                <div>
+                  <span class="font-mono text-[10px] text-slate-400 uppercase block">DIRECT PHONE</span>
+                  <a href="tel:2025906022" class="text-slate-100 hover:text-sky-400 font-mono text-sm block">
+                    202-590-6022
+                  </a>
+                </div>
+                <button type="button" onclick="copyText('202-590-6022', 'Phone number copied to clipboard')" class="shrink-0 px-3.5 py-2 rounded-md bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 font-mono text-xs transition-all">
+                  Copy Phone
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-400">
+            <span>&copy; 2026 MAXIMILIANNE MANUEL</span>
+            <span class="text-sky-400/80">AEROSPACE &amp; SYSTEMS PORTFOLIO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       TECHNICAL DOSSIER MODAL (INTERACTIVE PROJECT INSPECTOR)
+       ===================================================================== -->
+  <div id="dossierModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="hud-card w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-xl p-6 sm:p-8 shadow-2xl border border-sky-400/40">
+      <!-- Modal Top Header -->
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4 mb-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="modalCategory" class="px-2.5 py-0.5 rounded bg-sky-500/15 border border-sky-400/30 font-mono text-[11px] text-sky-300 uppercase">
+              CATEGORY
+            </span>
+            <span id="modalTimeline" class="font-mono text-xs text-slate-400">
+              TIMELINE
+            </span>
+          </div>
+          <h3 id="modalTitle" class="font-display text-xl sm:text-2xl font-bold text-slate-50">
+            Project Title
+          </h3>
+          <p id="modalRole" class="font-mono text-xs text-sky-400 mt-1">
+            Role
+          </p>
+        </div>
+        <button type="button" onclick="closeDossier()" aria-label="Close Technical Dossier" class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-sky-400 hover:border-sky-400 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body Content -->
+      <div class="space-y-5 text-sm">
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-1.5">Mission &amp; Project Overview</h4>
+          <p id="modalOverview" class="text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-2">Technical Execution &amp; Deliverables</h4>
+          <ul id="modalDeliverables" class="space-y-2 text-slate-300"></ul>
+        </div>
+
+        <div class="p-4 rounded-lg bg-[#050914]/90 border border-slate-800">
+          <h4 class="font-mono text-xs uppercase tracking-wider text-amber-400 mb-1">Engineering &amp; Field Impact</h4>
+          <p id="modalImpact" class="text-slate-300 leading-relaxed text-xs sm:text-sm"></p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-2">Tools, Hardware &amp; Competencies</h4>
+          <div id="modalTags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="mt-6 pt-4 border-t border-slate-800 flex justify-end">
+        <button type="button" onclick="closeDossier()" class="px-5 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono text-xs font-bold uppercase tracking-wider transition-colors">
+          Close Dossier
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       NON-INTRUSIVE COPY TOAST NOTIFICATION
+       ===================================================================== -->
+  <div id="copyToast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-[#0b132b] border border-sky-400 text-slate-100 shadow-xl font-mono text-xs">
+    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+    <span id="toastMessage">Copied to clipboard</span>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC & DATA STORE
+       ===================================================================== -->
+  <script>
+    // Complete Engineering & Experience Dataset (13 Entries)
+    const PORTFOLIO_ITEMS = [
+      {
+        id: 'purdue-aerial',
+        domain: 'aerospace',
+        domainLabel: 'Aerospace & Propulsion',
+        badge: 'FLIGHT SYSTEMS',
+        title: 'High-Speed Remote-Controlled Aircraft — Purdue Aerial Robotics',
+        role: 'Mechanisms Team Member',
+        timeline: 'Aug 2026 – Present',
+        summary: 'Collaborated on structural design, material selection, and revision-log control for the main landing gear of a high-speed remote-controlled aircraft.',
+        overview: 'Worked on a multidisciplinary collegiate aerospace team to engineer, analyze, and document the main landing gear assembly for a high-speed remote-controlled aircraft.',
+        deliverables: [
+          'Collaborated on structural design and material selection for the aircraft’s main landing gear assembly.',
+          'Maintained a structured revision log tracking structural updates, load considerations, and design iterations.',
+          'Coordinated mechanical interfaces across airframe subsystems under strict weight and performance budgets.'
+        ],
+        impact: 'Reinforces cross-disciplinary interface management, material trade-offs, and disciplined revision-log governance.',
+        tags: ['Landing Gear Structures', 'Material Selection', 'Revision Logs', 'Onshape', 'Ansys']
+      },
+      {
+        id: 'hspa-water',
+        domain: 'infrastructure',
+        domainLabel: 'Life-Safety & Infrastructure',
+        badge: '1ST PLACE',
+        title: 'Closed-Loop Water Intake, Reclamation & Energy Scale System',
+        role: 'Systems & Fabrication Lead (HSPA Design & Build Competition)',
+        timeline: '2023 – 2024',
+        summary: 'Awarded 1st place for building a machined multi-station water intake, potable treatment, greywater recycling, and hydroelectric energy recovery prototype controlled via Arduino.',
+        overview: 'Completed the full engineering design process around the Grand Challenge of access to clean water. Built a scaled physical system drawing from a natural water body, branching flow into potable consumption, greywater bath/sink recycling, energy generation, and conditioned environmental return.',
+        deliverables: [
+          'Executed extensive precision machining to fabricate physical dividers, containment boundaries, and isolated water processing stations.',
+          'Programmed an Arduino microcontroller to automate electronic valves, pumps, and stage transitions during live demonstrations.',
+          'Authored complete engineering documentation and delivered both a formal slide presentation and live hardware demonstration, winning 1st place.'
+        ],
+        impact: 'Showcases end-to-end project ownership from concept through precision machining, fluid containment, automated controls, and executive technical presentation.',
+        tags: ['Precision Machining', 'Arduino', 'Fluid Containment', 'Greywater Recycling', 'Technical Documentation', '1st Place']
+      },
+      {
+        id: 'little-blazer',
+        domain: 'aerospace',
+        domainLabel: 'Aerospace & Propulsion',
+        badge: 'CAD & PLM ASSEMBLY',
+        title: 'Little Blazer Engine — Multi-Component PLM & NX Assembly',
+        role: 'Mechanical CAD & PLM Designer',
+        timeline: '2025 – 2026',
+        summary: 'Modeled and assembled a complete multi-part internal combustion engine in Siemens NX using structured Product Lifecycle Management (PLM) workflows.',
+        overview: 'Executed a full bottom-up 3D CAD assembly of the Little Blazer miniature internal combustion engine within Siemens NX, leveraging Product Lifecycle Management (PLM) tools to govern component hierarchy, file revisions, and mechanical fitment.',
+        deliverables: [
+          'Created detailed parametric 3D part models and applied geometric assembly constraints across piston, crankshaft, connecting rod, cylinder block, and housing subassemblies.',
+          'Managed version control, part check-in/check-out, and bill-of-materials (BOM) structure through PLM data management protocols.',
+          'Verified kinematic alignment, clearances, and interference checks across moving mechanical interfaces.'
+        ],
+        impact: 'Demonstrates fluency in enterprise CAD/PLM revision governance, tolerance verification, and complex mechanical assembly workflows.',
+        tags: ['Siemens NX', 'PLM', '3D CAD Assembly', 'Revision Control', 'Mechanical Constraints']
+      },
+      {
+        id: 'bli-research',
+        domain: 'aerospace',
+        domainLabel: 'Aerospace & Propulsion',
+        badge: 'AEROSPACE RESEARCH',
+        title: 'Boundary Layer Ingestion (BLI) Propulsor Placement Study',
+        role: 'Aerospace Researcher',
+        timeline: '2025 – 2026',
+        summary: 'Evaluated how propulsor mounting location impacts coupled aerodynamic and propulsive efficiency on a cargo aircraft-inspired fuselage using a low-cost experimental test platform.',
+        overview: 'Investigated how propulsor placement affects both the aerodynamic and propulsive performance of a cargo aircraft-inspired fuselage using a low-cost test platform, with the objective of quantifying how installation geometry drives overall system efficiency.',
+        deliverables: [
+          'Structured comparative test configurations across propulsor mounting positions on a cargo-inspired fuselage model.',
+          'Evaluated coupled aerodynamic drag and propulsive thrust trade-offs rather than treating subsystems in isolation.',
+          'Engineered repeatable test setups within strict budget constraints to generate reliable empirical baselines.'
+        ],
+        impact: 'Demonstrates rigorous trade-study methodology and experimental problem-solving under resource constraints—directly applicable to constructability reviews and value engineering.',
+        tags: ['Boundary Layer Ingestion', 'Aerodynamics', 'Propulsion Integration', 'Experimental Design', 'Trade Studies']
+      },
+      {
+        id: 'umd-fire',
+        domain: 'infrastructure',
+        domainLabel: 'Life-Safety & Infrastructure',
+        badge: 'LIFE-SAFETY & MEP',
+        title: 'Automated Fire Detection, Notification & Suppression Scale House',
+        role: 'Systems & Structural Builder (UMD Fire Protection Competition)',
+        timeline: '2024 – 2025',
+        summary: 'Constructed a scale residential building equipped with IR flame detection, ADA-aligned LED and audio alerts, containment airflow fans, and custom 3D-printed sprinklers.',
+        overview: 'Competed in the University of Maryland Fire Protection Engineering competition to design, build, and outfit a scale residential structure capable of autonomously detecting, notifying occupants of, containing, and suppressing an active fire hazard.',
+        deliverables: [
+          'Built the physical scale house from the ground up with integrated routing for electrical wiring, airflow, and water suppression lines.',
+          'Integrated an IR diode sensor array with Arduino control to trigger dual-modality LED strobe and speaker alarms accessible to hearing- and visually-impaired occupants.',
+          'Implemented targeted containment fans to keep fire centralized and 3D-printed custom sprinkler heads to optimize water distribution.'
+        ],
+        impact: 'Directly parallels commercial construction MEP coordination and life-safety code compliance—combining physical framing, sensor wiring, and custom suppression hardware.',
+        tags: ['Arduino', 'IR Flame Detection', '3D-Printed Sprinklers', 'MEP Life-Safety', 'Structural Build', 'Accessibility']
+      },
+      {
+        id: 'sovera-intern',
+        domain: 'aerospace',
+        domainLabel: 'Aerospace & Propulsion',
+        badge: 'INDUSTRY INTERNSHIP',
+        title: 'Phased Array & Beamforming Modeling — Sovera Corporation',
+        role: 'Engineering Intern',
+        timeline: 'Aug 2026 – Nov 2026',
+        summary: 'Developed analytical and simulation capabilities in phased array antennas, beamforming technologies, and MATLAB modeling.',
+        overview: 'Collaborated with aerospace and RF engineering staff at Sovera Corporation to model and evaluate phased array and beamforming systems.',
+        deliverables: [
+          'Built and refined MATLAB models analyzing phased array configurations and beamforming performance.',
+          'Collaborated across engineering teams to validate simulation outputs and support technical project milestones.'
+        ],
+        impact: 'Demonstrates advanced analytical modeling, RF/aerospace systems literacy, and professional industry execution.',
+        tags: ['MATLAB Modeling', 'Phased Array', 'Beamforming', 'Systems Verification']
+      },
+      {
+        id: 'epics-ifd',
+        domain: 'infrastructure',
+        domainLabel: 'Life-Safety & Infrastructure',
+        badge: 'CLIENT LIAISON & BUILD',
+        title: 'Interactive Fire Safety Room — EPICS (Indianapolis Fire Dept.)',
+        role: 'Project Liaison',
+        timeline: 'Aug 2025 – Dec 2025',
+        summary: 'Served as primary client liaison with the Indianapolis Fire Department while designing and building a full-scale interactive fire safety room.',
+        overview: 'Partnered with the Indianapolis Fire Department through Purdue EPICS to design and construct an interactive physical safety room that educates the community on residential fire hazards.',
+        deliverables: [
+          'Acted as primary point of contact between the engineering team and Indianapolis Fire Department stakeholders to align project scope and specifications.',
+          'Contributed to room layout, CAD models, technical sketches, and physical construction.',
+          'Integrated automated electrical systems into the room structure to enable interactive safety scenarios.'
+        ],
+        impact: 'Mirrors owner-architect-contractor coordination, translating stakeholder needs into physical architectural layouts and integrated electrical builds.',
+        tags: ['Stakeholder Liaison', 'CAD Layout', 'Electrical Systems', 'Technical Sketching', 'Full-Scale Build']
+      },
+      {
+        id: 'makerspace-ta',
+        domain: 'infrastructure',
+        domainLabel: 'Life-Safety & Infrastructure',
+        badge: 'SAFETY & FABRICATION',
+        title: 'Workshop Fabrication & Safety Operations — Purdue Makerspace',
+        role: 'Makerspace Teaching Assistant',
+        timeline: 'Jan 2026 – May 2026',
+        summary: 'Enforced shop machinery safety, reviewed CAD fabrication files, calibrated equipment, and instructed teams in woodworking and prototyping.',
+        overview: 'Managed daily fabrication workflows, quality control checks, and safety compliance inside Purdue University Indianapolis’s prototyping and woodworking makerspace.',
+        deliverables: [
+          'Reviewed CAD files and technical drawings prior to fabrication, guiding material selection, machine calibration, and post-processing.',
+          'Instructed student builders on safe woodworking fabrication techniques and proper power tool operation.',
+          'Enforced strict machinery safety standards and quality assurance protocols across active work zones.'
+        ],
+        impact: 'Directly transfers to job-site safety compliance, pre-task drawing reviews, quality control inspections, and hands-on carpentry/tool literacy.',
+        tags: ['Shop Safety', 'Woodworking', 'CAD File Review', 'Quality Control', 'Equipment Calibration']
+      },
+      {
+        id: 'vex-robotics',
+        domain: 'robotics',
+        domainLabel: 'Robotics & Embedded',
+        badge: 'BUILD & DOC CONTROL',
+        title: 'Competition Robot Subsystems & Engineering Notebook — VEX U',
+        role: 'Builder & Engineering Notebooker',
+        timeline: 'Jan 2026 – Present',
+        summary: 'Fabricated CAD-guided competition robot subsystems and maintained comprehensive revision logs, design notebooks, and weekly progress reports.',
+        overview: 'Combined physical mechanical fabrication with rigorous engineering documentation for Purdue’s collegiate VEX U robotics team.',
+        deliverables: [
+          'Fabricated and assembled mechanical subsystems from CAD models, verifying alignment, structural rigidity, and tolerances.',
+          'Maintained detailed engineering notebooks, revision logs, test records, and weekly progress reports tracking every design iteration.'
+        ],
+        impact: 'Directly parallels construction field record management, RFI/submittal logging, revision tracking, and building strictly to specifications.',
+        tags: ['Engineering Notebook', 'Revision Logs', 'CAD Fabrication', 'Mechanical Assembly', 'Progress Reports']
+      },
+      {
+        id: 'arduino-series',
+        domain: 'robotics',
+        domainLabel: 'Robotics & Embedded',
+        badge: 'EMBEDDED SYSTEMS',
+        title: 'Modular Embedded Systems & Sensor Control — Arduino Series',
+        role: 'Independent Developer & Technical Author',
+        timeline: 'Nov 2025 – Present',
+        summary: 'Engineered real-time C/C++ hardware-software projects integrating ultrasonic, thermal, and motion sensors with servo/DC motor actuation.',
+        overview: 'Developed a structured embedded systems tutorial series and hardware testbed covering low-level microcontroller interfacing and real-time actuation.',
+        deliverables: [
+          'Built physical circuits integrating ultrasonic, temperature, and motion sensors with servo and DC motor actuators.',
+          'Wrote modular embedded C/C++ programs utilizing GPIO, PWM, hardware interrupts, and serial communication protocols.',
+          'Documented schematics and firmware architecture into clear, reproducible step-by-step engineering guides.'
+        ],
+        impact: 'Demonstrates systematic hardware troubleshooting, sensor/control literacy, and clear technical writing.',
+        tags: ['Embedded C/C++', 'Arduino', 'PWM & Interrupts', 'Sensors & Actuators', 'Technical Writing']
+      },
+      {
+        id: 'epics-shafer',
+        domain: 'operations',
+        domainLabel: 'Leadership & Operations',
+        badge: 'PROJECT ARCHIVIST',
+        title: 'Custom Client CRM & Milestone Archiving — EPICS (Shafer Leadership)',
+        role: 'Design Lead & Project Archivist',
+        timeline: 'Jan 2026 – May 2026',
+        summary: 'Led platform design and tracked cross-functional team milestones, schedules, and deliverables for a client CRM system.',
+        overview: 'Served as Design Lead and Project Archivist on an EPICS team developing a custom Customer Relationship Management (CRM) platform for Shafer Leadership.',
+        deliverables: [
+          'Designed and prototyped a tailored CRM application using modern rapid-development tools (Replit) aligned with client workflows.',
+          'Tracked, archived, and documented project milestones, schedules, and deliverables across team sprints.'
+        ],
+        impact: 'Highlights structured schedule tracking, client requirement alignment, and disciplined project archiving.',
+        tags: ['Project Archiving', 'Milestone Tracking', 'CRM Design', 'Client Collaboration']
+      },
+      {
+        id: 'nasa-museum',
+        domain: 'operations',
+        domainLabel: 'Leadership & Operations',
+        badge: 'NASA SPACE GRANT',
+        title: 'Aerospace & Physics STEM Curriculum — Indiana State Museum',
+        role: 'Indiana Space Consortium Intern',
+        timeline: 'Jan 2026 – May 2026',
+        summary: 'Developed and facilitated hands-on aerospace, physics, and chemistry engineering workshops through NASA’s Indiana Space Grant Consortium.',
+        overview: 'Designed and led interactive engineering education programs for middle school students at the Indiana State Museum and Historic Sites.',
+        deliverables: [
+          'Created hands-on prototyping and experimental testing activities grounded in iterative engineering design principles.',
+          'Coordinated workshop materials, schedules, and live facilitation for student groups.'
+        ],
+        impact: 'Showcases clear technical communication, logistics planning, and leadership across diverse groups.',
+        tags: ['NASA Space Grant', 'Iterative Prototyping', 'Logistics & Scheduling', 'Technical Communication']
+      },
+      {
+        id: 'portfolio-web',
+        domain: 'operations',
+        domainLabel: 'Leadership & Operations',
+        badge: 'WEB ENGINEERING',
+        title: 'Responsive Engineering Portfolio & Community Leadership',
+        role: 'Web Developer & Community Volunteer (SHARE Food Network / Math Tutor)',
+        timeline: '2022 – Present',
+        summary: 'Engineered a modular multi-page portfolio website (HTML/CSS/JS/GitHub) alongside multi-year STEM tutoring and food distribution logistics.',
+        overview: 'Combined front-end software engineering with sustained community service and small-group technical instruction.',
+        deliverables: [
+          'Built and maintained a responsive multi-page portfolio site using modular HTML, CSS, JavaScript, and GitHub version control.',
+          'Provided multi-year small-group math tutoring (2022–2025) and coordinated food package logistics for SHARE Food Network.'
+        ],
+        impact: 'Demonstrates reliability, clear communication, and consistent community commitment.',
+        tags: ['HTML/CSS/JS', 'GitHub', 'Logistics Coordination', 'Technical Instruction']
+      }
+    ];
+
+    const projectGrid = document.getElementById('projectGrid');
+    const visibleCountEl = document.getElementById('visibleCount');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    // Render Project Cards
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all'
+        ? PORTFOLIO_ITEMS
+        : PORTFOLIO_ITEMS.filter(item => item.domain === filter);
+
+      visibleCountEl.textContent = filtered.length;
+
+      projectGrid.innerHTML = filtered.map(item => {
+        const isGoldBadge = item.badge === '1ST PLACE';
+        const badgeClasses = isGoldBadge
+          ? 'bg-amber-500/15 border-amber-400/40 text-amber-300 font-semibold'
+          : 'bg-sky-500/15 border-sky-400/30 text-sky-300';
+
+        return `
+          <article class="hud-card rounded-xl p-6 flex flex-col justify-between cursor-pointer group" onclick="openDossier('${item.id}')">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded border font-mono text-[10px] uppercase tracking-wider ${badgeClasses}">
+                  ${item.badge}
+                </span>
+                <span class="font-mono text-[11px] text-slate-400">${item.timeline}</span>
+              </div>
+
+              <h3 class="font-display text-lg font-bold text-slate-50 group-hover:text-sky-300 transition-colors leading-snug mb-1.5">
+                ${item.title}
+              </h3>
+
+              <p class="font-mono text-[11px] text-sky-400/90 mb-3">
+                ${item.role}
+              </p>
+
+              <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                ${item.summary}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${item.tags.slice(0, 2).map(tag => `
+                  <span class="px-2 py-0.5 rounded bg-slate-900/90 border border-slate-700/90 font-mono text-[10px] text-slate-300">
+                    ${tag}
+                  </span>
+                `).join('')}
+              </div>
+              <span class="font-mono text-xs text-sky-400 group-hover:translate-x-1 transition-transform shrink-0">
+                Dossier &rarr;
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Filter Button Event Listeners
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('active', 'bg-sky-500', 'text-slate-950', 'font-semibold');
+          b.classList.add('bg-[#0b132b]', 'text-slate-300', 'border', 'border-slate-700');
+        });
+
+        btn.classList.add('active', 'bg-sky-500', 'text-slate-950', 'font-semibold');
+        btn.classList.remove('bg-[#0b132b]', 'text-slate-300', 'border', 'border-slate-700');
+
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Modal Dossier Controls
+    const dossierModal = document.getElementById('dossierModal');
+
+    function openDossier(id) {
+      const item = PORTFOLIO_ITEMS.find(p => p.id === id);
+      if (!item) return;
+
+      document.getElementById('modalCategory').textContent = item.domainLabel;
+      document.getElementById('modalTimeline').textContent = item.timeline;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalRole').textContent = item.role;
+      document.getElementById('modalOverview').textContent = item.overview;
+      document.getElementById('modalImpact').textContent = item.impact;
+
+      document.getElementById('modalDeliverables').innerHTML = item.deliverables.map(d => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
+          <span>${d}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modalTags').innerHTML = item.tags.map(t => `
+        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">
+          ${t}
+        </span>
+      `).join('');
+
+      dossierModal.classList.remove('hidden');
+      dossierModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDossier() {
+      dossierModal.classList.add('hidden');
+      dossierModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on backdrop click or Escape key
+    dossierModal.addEventListener('click', (e) => {
+      if (e.target === dossierModal) closeDossier();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !dossierModal.classList.contains('hidden')) {
+        closeDossier();
+      }
+    });
+
+    // Clipboard Utility with Fallback & Toast
+    function copyText(text, message) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('copyToast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    // Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-item').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Scroll Reveal Observer & Active Nav Highlighting
+    const revealSections = document.querySelectorAll('.reveal-section');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealSections.forEach(sec => revealObserver.observe(sec));
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('#overview, #featured, #capabilities, #education, #contact');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top + window.scrollY - 140;
+        if (window.scrollY >= top) {
+          current = sec.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Initialize Projects Grid on Load
+    renderProjects('all');
+  </script>
 </body>
-
 </html>
